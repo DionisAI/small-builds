@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把虛構的缺陷報告卡片分到正確類別的瀏覽器小遊戲。">
+  <title>缺陷分診街機</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/core.js" defer></script>
+  <script src="js/levels.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">#</span>缺陷分診街機</div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="storage-alert" class="alert" role="alert" hidden></div>
+    <noscript><p class="alert">這個遊戲需要啟用 JavaScript。</p></noscript>
+
+    <!-- 首頁與選關 -->
+    <section id="screen-home" class="screen" aria-labelledby="home-title">
+      <h1 id="home-title">缺陷分診街機</h1>
+      <p class="lead">每張卡片是一份缺陷報告。在時間內讀完內文，把它分到正確的類別：拖曳卡片到類別區，或先點卡片再點類別，也可以用數字鍵。</p>
+
+      <div id="onboarding" class="onboarding" hidden>
+        <h2>第一次玩？</h2>
+        <ol>
+          <li>按下方的「第 1 關」開始。</li>
+          <li>讀卡片內文，找出關鍵線索，例如重測結果、錯誤記錄或規格。</li>
+          <li>點一下卡片選取它，再點下方的類別；也可以按住卡片拖過去，或用鍵盤按數字鍵。</li>
+          <li>全部分完或時間到就會結算，並告訴你每張答錯的卡片為什麼錯。</li>
+        </ol>
+        <button type="button" class="primary" id="onboarding-start">開始第 1 關</button>
+      </div>
+
+      <h2 class="section-title">選擇關卡</h2>
+      <p id="level-summary" class="muted"></p>
+      <ol id="level-grid" class="level-grid" aria-label="關卡清單"></ol>
+
+      <details class="panel" id="rules" open>
+        <summary>計分與解鎖規則</summary>
+        <div id="rules-body"></div>
+      </details>
+
+      <details class="panel" id="progress-panel">
+        <summary>進度管理：匯出、匯入、清除</summary>
+        <p class="muted">進度只保存在這個瀏覽器的 localStorage，不會上傳到任何地方。</p>
+        <div class="stack">
+          <h3>匯出</h3>
+          <div class="row">
+            <button type="button" id="export-show">顯示進度 JSON</button>
+            <button type="button" id="export-download">下載 JSON 檔</button>
+          </div>
+          <label for="export-text" class="sr-only">匯出的進度 JSON</label>
+          <textarea id="export-text" rows="6" readonly hidden></textarea>
+
+          <h3>匯入</h3>
+          <label for="import-file">選擇 JSON 檔，或把內容貼到下方：</label>
+          <input type="file" id="import-file" accept=".json,application/json">
+          <label for="import-text" class="sr-only">要匯入的進度 JSON</label>
+          <textarea id="import-text" rows="6" placeholder='{"format": "bug-triage-arcade-progress", ...}'></textarea>
+          <div class="row"><button type="button" id="import-apply">驗證並匯入</button></div>
+          <p id="import-message" class="message" role="status"></p>
+
+          <h3>清除</h3>
+          <div class="row"><button type="button" id="clear-ask" class="danger">清除所有進度</button></div>
+          <div id="clear-confirm" class="confirm" hidden>
+            <p>確定要清除所有已解鎖關卡與最高分嗎？此動作無法復原。</p>
+            <div class="row">
+              <button type="button" id="clear-yes" class="danger">確定清除</button>
+              <button type="button" id="clear-no">取消</button>
+            </div>
+          </div>
+          <p id="clear-message" class="message" role="status"></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 遊戲畫面 -->
+    <section id="screen-play" class="screen" aria-labelledby="play-title" hidden>
+      <div class="play-head">
+        <div class="play-title">
+          <p class="muted" id="play-level-no"></p>
+          <h1 id="play-title"></h1>
+        </div>
+        <div class="play-stats">
+          <div class="timer" id="timer" role="timer" aria-live="off" aria-label="剩餘時間">--</div>
+          <div class="muted" id="sorted-count" aria-live="polite"></div>
+          <button type="button" id="quit" class="quiet">放棄本局</button>
+        </div>
+      </div>
+      <p id="play-intro" class="intro"></p>
+      <p id="play-hint" class="hint">操作：點卡片選取後點類別；按住卡片（手機按住 ⠿ 把手）拖到類別上；鍵盤用 Tab 或方向鍵選卡，按數字鍵歸類，Esc 取消選取。點「已歸類」清單中的卡片可退回。</p>
+      <p id="play-message" class="message" role="status"></p>
+
+      <div class="board">
+        <div class="pool-wrap">
+          <h2 class="sr-only">待歸類卡片</h2>
+          <div id="pool" class="pool"></div>
+          <details class="placed" id="placed-wrap" open>
+            <summary>已歸類 <span id="placed-count">0</span> 張（點選可退回）</summary>
+            <ul id="placed" class="placed-list"></ul>
+          </details>
+        </div>
+        <aside class="zones-wrap" aria-label="類別區">
+          <div id="zones" class="zones"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 結算畫面 -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+      <h1 id="result-title" tabindex="-1">結算</h1>
+      <p id="result-reason" class="lead"></p>
+      <dl class="score-grid">
+        <div><dt>得分</dt><dd id="result-score"></dd></div>
+        <div><dt>正確率</dt><dd id="result-accuracy"></dd></div>
+        <div><dt>答對</dt><dd id="result-correct"></dd></div>
+        <div><dt>最高分</dt><dd id="result-best"></dd></div>
+      </dl>
+      <p id="result-breakdown" class="muted"></p>
+      <p id="result-unlock" class="unlock"></p>
+      <div class="row">
+        <button type="button" id="result-next" class="primary">下一關</button>
+        <button type="button" id="result-retry">再玩一次</button>
+        <button type="button" id="result-home">回到選關</button>
+      </div>
+      <h2 class="section-title">需要複習的卡片</h2>
+      <ul id="result-review" class="review-list"></ul>
+      <details class="panel">
+        <summary>答對的卡片</summary>
+        <ul id="result-good" class="review-list"></ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
+<a href="about-this-build/" style="position:fixed;right:8px;bottom:8px;z-index:2147483647;font:12px/1.4 sans-serif;background:rgba(0,0,0,.62);color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">自动生成 · 未经人工审查</a>

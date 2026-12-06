@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>recovery-tracker</title><style>body{font:16px/1.6 -apple-system,'PingFang SC',sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;color:#1d2421;background:#fbfaf7}a{color:#2f6b57}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.note{background:#fff6dd;border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px}.dim{color:#6b7570}.btn{display:inline-block;background:#2f6b57;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none}pre{background:#f0efe9;padding:12px;border-radius:8px;overflow:auto}code{font:13px ui-monospace,Menlo,monospace}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 10px}li{margin:4px 0}.card{background:#fff;border:1px solid #e3e1d9;border-radius:10px;padding:12px 16px;margin:10px 0}</style></head><body><p><a href="../">← 打开产品</a> · <a href="../../">全部</a></p><h1>recovery-tracker</h1><p class="note">这是一个自动化流程根据公开帖子里的需求做出来的产品，没有经过人工审查。它在你的浏览器里运行，没有自己的服务器，页面被设置为只从本站加载文件、只向本站发请求；但本站的各个产品共用同一个网址来源，所以不要在里面填写密码或其他敏感信息。没有附带开源许可证。</p><h2>有人提出的需求</h2><p>轮班工作者和夜猫子作息不规律，现有健身工具以固定的每日连续打卡为核心，无法根据他们实际的睡眠情况给出合适的训练强度。</p><h2>做了什么</h2><p>做一个在浏览器内运行的恢复追踪网页：访客记录每次睡眠的起止时间（可跨午夜、可分段、可一天多次）以及主观疲劳度和班次类型，工具按最近若干次睡眠的时长、规律性和清醒时长计算恢复分数，并给出当天建议的训练强度档位（休息、轻度、中等、高强度）及简明理由；提供历史记录、趋势图和按周而非按日统计的灵活目标，不使用连续打卡机制；所有数据只保存在访客浏览器中，可导出和导入备份，并明确标注仅供参考而非医疗建议。</p><h2>验收条件</h2><ul><li>在本地以静态文件打开后，无需联网和登录即可录入跨午夜及分段睡眠并立即看到恢复分数和强度建议</li><li>恢复分数与强度档位的计算有自动化测试，覆盖睡眠不足、白天补觉和连续夜班等情形</li><li>刷新页面后历史记录仍在，导出的数据再导入后内容一致</li><li>页面上可见非医疗建议的说明，且没有任何连续打卡计数</li><li>产品是 site 目录里的一组静态文件：用任意静态文件服务器打开 site 的首页，看到的就是产品本身而不是说明文档</li><li>核心功能从头到尾都能在浏览器里完成，不依赖任何服务器端程序、登录、安装步骤或对外网络请求，所有资源都在 site 目录内并用相对路径引用</li><li>在手机宽度和桌面宽度下都能正常使用，首页用一两句话说明它是什么，第一次来的人不看任何文档就能用起来</li><li>用户输入的数据只保存在浏览器本地，刷新后仍在，并且可以导出和清除；出错和空状态都有明确提示</li><li>附带的自动化测试覆盖核心逻辑并全部通过</li></ul><p class="dim">2026-12-06 由另一个独立的自动检查逐条核对通过。</p><p><a class="btn" href="source.zip">下载全部文件（zip）</a></p><h2>README.md</h2><h1>眠序 · 睡眠恢復手記</h1>
+<p>記錄主睡眠與補覺，查看近期恢復分數、活動強度建議、近 14 天的睡眠時數與每週目標。僅供參考，非醫療建議。</p>
+<h2>開始使用</h2>
+<p>將整個 <code class="notranslate">site</code> 目錄放在靜態網頁服務的任意子目錄，開啟其中的 <code class="notranslate">index.html</code>。網頁只使用隨附的 CSS、JavaScript 和頁內圖形。也可在本機從專案目錄執行下列命令，再用瀏覽器開啟回環位址的 8766 埠。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> site
+python3 -m http.server --bind 127.0.0.1 8766</pre></div>
+<ol>
+<li>按「新增睡眠」，填寫開始、結束的當地日期時間，選擇醒來時疲勞度與班次。夜間主睡眠和白天補覺可分開登記。</li>
+<li>單段限 16 小時以內，結束須晚於開始且已經發生。與既有紀錄重疊時會提示，前後相接的兩段可以儲存。在「睡眠紀錄」中可編輯或刪除。</li>
+<li>「調整目標」可修改每週睡眠時數、規律日目標和預計就寢時間。圖表以本地午夜切分每日時數，展開「查看每日時數」可閱讀每一天的數字。</li>
+</ol>
+<h2>分數與目標</h2>
+<p>從 100 分扣除下表各項，四捨五入並限制在 0 至 100。頁面在變更紀錄後立即更新，開著時也會每分鐘重算。沒有紀錄時顯示新增引導。結果以登記內容估算，未登記的時段無法計入。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>因素</th>
+<th>扣分規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近 24 小時睡眠</td>
+<td>8 小時滿額，依不足比例扣 0–40 分。</td>
+</tr>
+<tr>
+<td>近 72 小時睡眠</td>
+<td>24 小時滿額，依不足比例扣 0–27 分。兩個視窗均依實際時間交集累計所有睡眠段。</td>
+</tr>
+<tr>
+<td>主睡眠入睡時刻</td>
+<td>今天與前六個本地日期，以醒來日歸類，各日取最長睡眠，同長取較早的一段。計算入睡時刻兩兩之間的平均最短時差，例如 23:50 和 00:10 相差 20 分鐘。平均 1 小時以內免扣，至 4 小時線性扣滿 12 分。不足兩天免扣。</td>
+</tr>
+<tr>
+<td>目前清醒時間</td>
+<td>最後一段睡眠結束後，14 小時以內免扣，至 22 小時線性扣滿 14 分。</td>
+</tr>
+<tr>
+<td>主觀疲勞</td>
+<td>使用最近一段的疲勞度，1 級免扣，每增加一級扣 3 分，最多 12 分。</td>
+</tr>
+<tr>
+<td>夜班負荷</td>
+<td>今天與前兩個本地日期中，相鄰兩個醒來日都有夜班紀錄，每組扣 4 分，最多 8 分。同日多段只算一次。</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>活動強度分為休息（0–39）、輕度（40–59）、中等（60–79）與高強度（80–100）。分數旁列出扣分最多的兩個因素，有一項時只列一項。</p>
+<p>每週從本地週一零時開始，總時數只計入落在本週的睡眠。當天主睡眠的入睡時刻落在目標就寢時間前後 60 分鐘內，就計一個規律日。兩項週目標各自統計，預設為 56 小時、5 天，目標就寢時間為 23:00。</p>
+<h2>儲存與備份</h2>
+<p>資料保存在目前瀏覽器及網站來源的 <code class="notranslate">localStorage</code>。變更瀏覽器、網站來源或埠號會使用不同的儲存空間。儲存不可用或空間已滿時，頁面會提示匯出暫存於記憶體的資料。讀到損毀資料時會保留原內容，等候使用者選擇還原或清除。</p>
+<p>在「資料管理」匯出 JSON，可備份所有紀錄與目標。第 1 版格式含 <code class="notranslate">version</code>、<code class="notranslate">records</code>、<code class="notranslate">goals</code>。睡眠段包含唯一 <code class="notranslate">id</code>、以毫秒表示的 <code class="notranslate">start</code> 和 <code class="notranslate">end</code>、整數疲勞度 <code class="notranslate">fatigue</code> 與班次 <code class="notranslate">shift</code>。</p>
+<ul>
+<li><strong>合併</strong>保留目前目標，略過識別碼與內容均相同的紀錄。識別碼衝突、時段重疊或格式錯誤會中止整次匯入並顯示原因。</li>
+<li><strong>取代</strong>先驗證完整備份，再次確認後才取代紀錄與目標。</li>
+<li><strong>清除全部</strong>需再次確認，會移除紀錄並恢復預設目標。</li>
+</ul>
+<h2>驗證</h2>
+<p>在專案目錄執行 <code class="notranslate">node --test</code>，測試直接使用產品的 <code class="notranslate">site/js/core.js</code>。瀏覽器驗證使用現有 Firefox、geckodriver 和 Python 標準庫。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">python3 -B tests/browser.py</pre></div>
+<p>如需指定既有執行檔，可使用 <code class="notranslate">--firefox</code>、<code class="notranslate">--driver</code>，另可用 <code class="notranslate">--library-dir</code> 指定其隨附函式庫目錄。此測試啟動回環位址的暫時網頁服務，分別使用乾淨的 Firefox profile，限制非本機連線，檢查 375 與 1280 像素寬的完整備份還原流程。截圖位置會印在終端機，其餘測試暫存會清除。</p></body></html>

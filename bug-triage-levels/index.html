@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174e41">
+  <title>蟲票分揀所</title>
+  <link rel="icon" href="./bug.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./levels.js"></script>
+  <script defer src="./core.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner">
+    <span class="brand"><i class="bug small" aria-hidden="true"></i>蟲票分揀所</span>
+    <button id="manage" class="quiet">進度管理</button>
+  </div></header>
+  <main class="wrap">
+    <p id="warning" class="warning" role="status" hidden></p>
+    <section id="home">
+      <div class="hero">
+        <div class="hero-copy"><h1>蟲票分揀所<span class="period">.</span></h1>
+          <p>讀懂每張缺陷報告，在時間內把票送到正確的分類格。答對至少 60%，就能接下一站的班。</p>
+          <button id="start" class="primary"></button>
+        </div>
+        <div class="ticket-art" aria-hidden="true"><div class="stub"><b>TRIAGE</b><i></i><b>20 STOPS</b></div>
+          <div class="art-face"><i class="bug big"></i><div class="barcode"></div></div></div>
+      </div>
+      <div class="section-title"><h2>選擇關卡</h2><span id="unlocked-count" class="counter"></span></div>
+      <div id="stations"></div>
+    </section>
+    <section id="play" hidden>
+      <div class="topline"><button id="leave" class="text-button">← 選關</button><span id="clock" class="clock" role="timer"></span></div>
+      <div class="play-heading"><div><span id="round-index" class="kicker"></span><h1 id="round-name" tabindex="-1"></h1></div><span id="file-count" class="counter"></span></div>
+      <p id="brief" class="brief"></p>
+      <div class="workbench">
+        <div class="ticket-zone">
+          <div class="section-title"><h2>收件台</h2><span class="hint">拖曳或點選票卡</span></div>
+          <button id="ticket" class="paper" aria-label="目前票卡，點選後可歸類">
+            <span class="paper-head"><b id="serial"></b><span id="ticket-state"></span></span>
+            <strong id="ticket-title"></strong><span id="report"></span>
+            <span class="paper-foot"><span>缺陷報告</span><span aria-hidden="true">▥ ▥ ▥</span></span>
+          </button>
+        </div>
+        <div class="bin-zone"><div class="section-title"><h2>分類格</h2><span class="hint">點選即可歸類</span></div><div id="bins"></div></div>
+        <div class="rack-zone"><div class="section-title"><h2>本班票袋</h2><span class="hint">點票可改判</span></div><div id="rack"></div></div>
+      </div>
+      <div class="finish-bar"><p id="live" role="status"></p><button id="finish" class="primary" disabled>提前結算</button></div>
+      <details class="guide"><summary>操作與計分規則</summary>
+        <p>點一張票再點分類格，或直接拖進格內。Tab 或方向鍵選票，數字鍵 1–5 直接歸類。選票後按 Enter 或空白鍵移至分類格，再按一次確認。分類後可回票袋改判。</p>
+        <p>每張答對得 100 分，錯分或未分類得 0 分。至少答對一張時，每剩 1 秒再加 2 分。正確率達 60% 解鎖下一關。時間用完自動結算。</p>
+      </details>
+    </section>
+    <section id="result" hidden>
+      <div class="topline"><button id="result-home" class="text-button">← 選關</button><span class="kicker">結算單</span></div>
+      <p id="result-level" class="kicker"></p><h1 id="verdict" tabindex="-1"></h1>
+      <p id="unlock-note" class="brief"></p>
+      <div class="receipt"><div><span>本班得分</span><strong id="score"></strong></div><div><span>正確率</span><strong id="accuracy"></strong></div><div><span>時間加分</span><strong id="bonus"></strong></div></div>
+      <p id="summary"></p>
+      <div class="result-actions"><button id="next" class="primary"></button><button id="retry" class="quiet">再玩這關</button></div>
+      <div class="section-title"><h2>錯票覆核</h2><span id="miss-count" class="counter"></span></div><div id="misses"></div>
+    </section>
+  </main>
+  <dialog id="storage"><div class="dialog-title"><h2>進度管理</h2><button class="quiet" id="close-storage">關閉</button></div>
+    <p id="storage-info"></p><div class="storage-actions"><button id="export" class="quiet">匯出 JSON</button><button id="import" class="quiet">匯入 JSON</button><button id="clear" class="danger">清除進度</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <p class="message" id="storage-message" role="status"></p>
+    <div id="confirm-clear" class="confirmation" hidden><p>清除所有最高分與解鎖紀錄？</p><button id="cancel-clear" class="quiet">保留進度</button><button id="yes-clear" class="danger">確認清除</button></div>
+  </dialog>
+  <dialog id="leave-dialog"><h2>離開這一班？</h2><p>本班尚未結算，離開會捨棄這次作答。</p><button id="stay" class="primary">繼續分揀</button> <button id="quit" class="quiet">離開關卡</button></dialog>
+  <div id="ghost" aria-hidden="true" hidden></div>
+</body>
+</html>
+<a href="about-this-build/" style="position:fixed;right:8px;bottom:8px;z-index:2147483647;font:12px/1.4 sans-serif;background:rgba(0,0,0,.62);color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">自动生成 · 未经人工审查</a>

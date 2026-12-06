@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO8B3m0AAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/core.js"></script>
+  <script defer src="js/app.js"></script>
+  <title>眠序 · 睡眠恢復手記</title>
+</head>
+<body>
+  <div class="page">
+  <header><nav aria-label="主導覽"><a class="brand" href="#overview"><span class="mark" aria-hidden="true">◒</span>眠序</a><div class="navlinks"><a href="#history">睡眠紀錄</a><a href="#data">資料管理</a></div></nav></header>
+  <main id="overview">
+    <div class="intro"><div><h1>睡眠恢復手記</h1><p>記下主睡眠與補覺，看看近期睡眠和疲勞如何影響今天的活動強度建議。</p></div><button class="primary" id="add">＋ 新增睡眠</button></div>
+    <noscript><p>請開啟 JavaScript，以便記錄睡眠與計算分數。</p></noscript>
+    <p id="storage-warning" class="warning" role="alert" hidden></p>
+    <p id="notice" class="notice" role="status"></p>
+    <div class="overview-grid">
+      <section class="score-card" aria-labelledby="score-title">
+        <svg class="night" viewBox="0 0 300 220" aria-hidden="true">
+          <g fill="#e8dbff"><circle cx="92" cy="40" r="1.7"/><circle cx="250" cy="32" r="1.8"/><circle cx="242" cy="95" r="1.2"/><circle cx="143" cy="73" r="1.3"/><path d="M133 26l1.5 4.5L139 32l-4.5 1.5L133 38l-1.5-4.5L127 32l4.5-1.5z"/></g>
+          <path fill="#f1d9b8" d="M217 41a29 29 0 1 0 17 46 31 31 0 0 1-17-46z"/>
+          <g fill="none" stroke="#b4a2d1" stroke-width="1" opacity=".6">
+            <path d="M0 180Q65 145 111 157T220 125T320 107"/><path d="M0 189Q70 151 117 164T226 133T320 114"/>
+            <path d="M0 198Q75 157 123 171T232 141T320 121"/><path d="M0 207Q80 163 129 178T238 149T320 128"/>
+            <path d="M0 216Q85 169 135 185T244 157T320 135"/><path d="M0 225Q90 175 141 192T250 165T320 142"/>
+          </g>
+        </svg>
+        <div class="score-copy"><h2 id="score-title">目前恢復分數</h2><div class="reading"><strong id="score">—</strong><span>/ 100</span></div>
+          <span id="intensity" class="intensity">等待紀錄</span><p id="reason">還沒有紀錄，先新增一段睡眠，就能查看分數與建議。</p></div>
+        <dl class="metrics"><div><dt>近 24 小時睡眠</dt><dd id="recent">—</dd></div><div><dt>近 72 小時睡眠</dt><dd id="extended">—</dd></div><div><dt>已清醒</dt><dd id="awake">—</dd></div></dl>
+      </section>
+      <section class="panel goals"><div class="panel-head"><h2>本週目標</h2><button class="text-btn" id="edit-goals">調整目標</button></div><p id="week-range" class="secondary"></p>
+        <label for="hours-progress">累積睡眠 <strong id="hours-total"></strong></label><progress id="hours-progress" value="0" max="56"></progress>
+        <label for="days-progress">規律就寢 <strong id="days-total"></strong></label><progress id="days-progress" value="0" max="5"></progress>
+        <p id="bedtime-note" class="secondary"></p>
+      </section>
+    </div>
+    <section class="panel chart-panel"><div class="panel-head"><h2>睡眠時數趨勢</h2><span class="secondary">近 14 天</span></div>
+      <figure><svg id="trend" role="img" aria-label="近 14 天每日睡眠時數，完整數值可在下方展開"></svg></figure>
+      <details><summary>查看每日時數</summary><dl class="daily" id="daily"></dl></details>
+    </section>
+    <section id="history" class="panel"><div class="panel-head"><h2>睡眠紀錄</h2><span id="count" class="secondary"></span></div><div id="records"></div></section>
+    <section class="panel"><details id="method"><summary class="section-summary">計算方式</summary>
+      <p>從 100 分扣除下列項目，四捨五入並限制在 0–100。分數根據已登記的睡眠估算，漏記也會影響結果。</p>
+      <ul><li>睡眠量：近 24 小時以 8 小時為滿額，近 72 小時以 24 小時為滿額，按不足比例各扣最多 40、27 分。每段只計入落在視窗內的部分。</li>
+        <li>就寢規律：以醒來的本地日期歸日，每日最長的一段為主睡眠，同長取較早的一段。近 7 天主睡眠入睡時刻兩兩比較，取繞過午夜的最短時差。平均不超過 1 小時免扣，至 4 小時線性扣至 12 分；不足兩天免扣。</li>
+        <li>清醒與疲勞：清醒超過 14 小時開始扣分，至 22 小時扣滿 14 分。最近一段疲勞度從 1 到 5，每增加一級扣 3 分。</li>
+        <li>夜班：今天及前兩個本地日期中，相鄰兩日都有夜班紀錄，每組扣 4 分，最多 8 分。同日補眠不重複計算。</li>
+        <li>活動強度：0–39 分休息、40–59 分輕度、60–79 分中等、80–100 分高強度。請按當下感受調整。</li>
+        <li>週目標：每週一至週日，睡眠按實際落在本週的時數計算。主睡眠入睡時刻距目標就寢時間不超過 1 小時，即計一個規律日。</li></ul>
+    </details></section>
+    <section id="data" class="panel"><h2>資料管理</h2><p class="secondary">紀錄只存在這個瀏覽器。可匯出備份，或在另一個瀏覽器匯入。</p>
+      <div class="data-actions"><button id="export">匯出 JSON</button><button id="import">匯入 JSON</button><button class="danger-link" id="clear">清除全部</button></div>
+    </section>
+  </main>
+  </div>
+  <footer><span aria-hidden="true">ⓘ</span> 僅供參考，非醫療建議</footer>
+  <dialog id="sleep-dialog" aria-labelledby="sleep-heading"><form id="sleep-form">
+    <h2 id="sleep-heading">新增睡眠</h2><p class="secondary">使用當地時間，跨午夜時請選擇隔天的結束日期。</p>
+    <label>開始日期時間<input id="start" type="datetime-local" required></label>
+    <label>結束日期時間<input id="end" type="datetime-local" required></label>
+    <div class="pair"><label>醒來時疲勞度<select id="fatigue"><option value="1">1 · 精神很好</option><option value="2">2 · 略有疲勞</option><option value="3">3 · 普通</option><option value="4">4 · 疲倦</option><option value="5">5 · 非常疲倦</option></select></label>
+    <label>班次類型<select id="shift"><option value="day">日班</option><option value="night">夜班</option><option value="rotating">輪班</option><option value="off">休息日</option></select></label></div>
+    <p class="error" id="sleep-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>取消</button><button class="primary">儲存紀錄</button></div>
+  </form></dialog>
+  <dialog id="goals-dialog" aria-labelledby="goals-heading"><form id="goals-form"><h2 id="goals-heading">調整每週目標</h2>
+    <label>累積睡眠時數<input type="number" min=".1" max="168" step="any" id="goal-hours" required></label>
+    <label>規律就寢天數<input type="number" min="1" max="7" step="1" id="goal-days" required></label>
+    <label>預計就寢時間<input type="time" id="goal-bedtime" required></label>
+    <p class="error" id="goals-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>取消</button><button class="primary">儲存目標</button></div>
+  </form></dialog>
+  <dialog id="import-dialog" aria-labelledby="import-heading"><form id="import-form"><h2 id="import-heading">匯入睡眠資料</h2>
+    <label>JSON 備份檔<input type="file" id="backup" accept=".json,application/json" required></label>
+    <label>匯入方式<select id="import-mode"><option value="merge">合併紀錄，保留目前目標</option><option value="replace">取代所有紀錄與目標</option></select></label>
+    <p class="secondary">合併會略過完全相同的紀錄。若時段或識別碼衝突，會保留原資料並提示。</p>
+    <p class="error" id="import-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>取消</button><button class="primary">確認匯入</button></div>
+  </form></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-heading"><h2 id="confirm-heading"></h2><p id="confirm-copy"></p>
+    <div class="dialog-actions"><button type="button" data-close autofocus>取消</button><button id="confirm-action" class="primary">確認</button></div>
+  </dialog>
+</body>
+</html>
+<a href="about-this-build/" style="position:fixed;right:8px;bottom:8px;z-index:2147483647;font:12px/1.4 sans-serif;background:rgba(0,0,0,.62);color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">自动生成 · 未经人工审查</a>

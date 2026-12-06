@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>task-inbox</title><style>body{font:16px/1.6 -apple-system,'PingFang SC',sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;color:#1d2421;background:#fbfaf7}a{color:#2f6b57}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.note{background:#fff6dd;border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px}.dim{color:#6b7570}.btn{display:inline-block;background:#2f6b57;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none}pre{background:#f0efe9;padding:12px;border-radius:8px;overflow:auto}code{font:13px ui-monospace,Menlo,monospace}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 10px}li{margin:4px 0}.card{background:#fff;border:1px solid #e3e1d9;border-radius:10px;padding:12px 16px;margin:10px 0}</style></head><body><p><a href="../">← 全部</a></p><h1>task-inbox</h1><p class="note">这是一个自动化流程根据公开帖子里的需求生成的原型，没有经过人工审查。它会在你的机器上执行你配置的命令：运行前请先读源码，只在本机回环地址上使用，不要在多人共用的机器上运行——能访问那个端口的任何程序都能让它执行命令。没有附带开源许可证。</p><h2>有人提出的需求</h2><p>不想守在电脑前的人希望早上从手机交代几件小任务，过几个小时再打开时能看到一份通俗易懂的实际执行情况总结。</p><h2>做了什么</h2><p>做一个在本机运行的适配手机屏幕的任务收件箱，用户可以提交简短任务，后台依次用可配置的本地命令执行，并为每个任务生成一段说明做了什么、是否成功以及关键输出的简明摘要。</p><h2>验收条件</h2><ul><li>在窄屏浏览器窗口中可以提交至少三个任务并看到它们排队</li><li>后台按顺序执行任务并记录开始时间、结束时间和退出状态</li><li>每个完成的任务都有一段不超过几句话的摘要以及可展开的完整输出</li><li>重启服务后已提交的任务和摘要仍然保留</li></ul><p class="dim">2026-12-05 由另一个独立的自动检查逐条核对通过。</p><p><a class="btn" href="source.zip">下载全部文件（zip）</a></p><h2>README.md</h2><h1>本機任務收件箱</h1>
+<p>在 本机 的終端機執行下列命令。服務使用 Linux 與 Python 3 標準庫，無須安裝套件。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> task-inbox
+python3 server.py</pre></div>
+<p>在同一台機器的瀏覽器開啟終端機印出的網址。預設為 <code class="notranslate">http://127.0.0.1:8766</code>，若該埠已被佔用，服務會向系統取得可用埠。可用 <code class="notranslate">python3 server.py --port 8767</code> 指定偏好埠。服務僅監聽 IPv4 loopback，手機尺寸的版面也可在本機瀏覽器的窄視窗使用。</p>
+<p>輸入任務後按「加入佇列」。頁面每 1.5 秒更新，最新任務在最上方。排隊位置從 1 起算，表示接下來第幾個開始。完成後展開「完整輸出」即可查看標準輸出與標準錯誤的合併內容。網頁顯示瀏覽器當地時間，API 傳回帶時區的 UTC 時間。</p>
+<h2>設定執行命令</h2>
+<p>編輯同目錄的 <code class="notranslate">config.json</code>，重新啟動服務後生效。預設內容如下。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{<span class="pl-ent">"command"</span>: [<span class="pl-s"><span class="pl-pds">"</span>sh<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-c<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>{task}<span class="pl-pds">"</span></span>], <span class="pl-ent">"timeout_sec"</span>: <span class="pl-c1">60</span>}</pre></div>
+<p><code class="notranslate">command</code> 的每個元素代表一個引數，其中的 <code class="notranslate">{task}</code> 會原樣換成提交文字。預設交給 <code class="notranslate">sh -c</code> 解讀，因此能提交的本機使用者可以用啟動服務的帳號執行 shell 命令。若只需要將文字傳給特定本地工具，例如 <code class="notranslate">printf</code>，可改為 <code class="notranslate">["printf", "%s\n", "{task}"]</code>。工作目錄是 <code class="notranslate">task-inbox</code>。命令應以前景方式執行到工作完成。</p>
+<p><code class="notranslate">timeout_sec</code> 是每個任務的秒數上限。逾時會終止該命令的程序群組，保留已寫出的輸出，並記錄退出碼 <code class="notranslate">124</code>。找不到命令時記錄 <code class="notranslate">127</code>，其他啟動失敗記錄 <code class="notranslate">126</code>。正常完成的命令保留實際退出碼。輸出以 UTF-8 顯示，無法解碼的位元組會以 <code class="notranslate">\xNN</code> 顯示。摘要使用命令、退出碼、耗時和輸出首末行或錯誤行產生。</p>
+<h2>停機與儲存</h2>
+<p>按 <code class="notranslate">Ctrl+C</code> 或向服務程序送 <code class="notranslate">SIGTERM</code>。服務會讓已領取的任務完成或逾時，尚在排隊的任務留到下次啟動。資料保存在同目錄的 <code class="notranslate">tasks.db</code>。服務鎖定此資料庫檔案，同一個收件箱只能啟動一個服務。單一 worker 按 SQLite 指派的提交 ID 由小到大執行。</p>
+<p>若服務異常中斷，重啟時會將殘留的 <code class="notranslate">running</code> 任務標為 <code class="notranslate">failed</code>，避免重複執行。這些任務的退出碼為 <code class="notranslate">null</code>，結束欄位記錄復原時間，摘要註明實際耗時未知。完整輸出在命令結束時寫入 SQLite，服務異常中斷時可能來不及寫入。<code class="notranslate">runner.py</code> 負責每個前景命令的逾時計時，並與 worker 共用目錄上的執行鎖。即使服務被強制終止，新 worker 也會等上一個執行器結束才領取任務。</p>
+<h2>JSON API</h2>
+<p>以下命令在本機終端機執行。若服務印出其他埠，將 <code class="notranslate">base</code> 改為該網址。</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">base=http://127.0.0.1:8766
+curl --noproxy <span class="pl-s"><span class="pl-pds">'</span>*<span class="pl-pds">'</span></span> --json <span class="pl-s"><span class="pl-pds">'</span>{"text":"sleep 2; echo one"}<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$base</span>/api/tasks<span class="pl-pds">"</span></span>
+curl --noproxy <span class="pl-s"><span class="pl-pds">'</span>*<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$base</span>/api/tasks<span class="pl-pds">"</span></span>
+curl --noproxy <span class="pl-s"><span class="pl-pds">'</span>*<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$base</span>/api/tasks/1<span class="pl-pds">"</span></span></pre></div>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>方法與路徑</th>
+<th>回應</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">POST /api/tasks</code></td>
+<td>接受 <code class="notranslate">application/json</code> 物件，<code class="notranslate">text</code> 為 1–16000 字的非空白文字。提交成功回傳 HTTP <code class="notranslate">201</code> 與 <code class="notranslate">{"id":1}</code> 等識別碼。</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET /api/tasks</code></td>
+<td><code class="notranslate">{"tasks":[...]}</code>，依提交順序列出各任務的文字、狀態、時間、退出碼、摘要及排隊位置。</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET /api/tasks/&lt;id&gt;</code></td>
+<td>回傳單筆任務，額外附上 <code class="notranslate">output</code> 完整輸出。查無任務時回傳 HTTP <code class="notranslate">404</code>。</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>狀態依序為 <code class="notranslate">queued</code>、<code class="notranslate">running</code>，以及 <code class="notranslate">done</code>（退出碼 0）或 <code class="notranslate">failed</code>。僅排隊中的任務有數字 <code class="notranslate">queue_position</code>，其餘為 <code class="notranslate">null</code>。</p>
+<h2>自測</h2>
+<p>在專案目錄執行 <code class="notranslate">python3 selftest.py</code>。測試以本機 <code class="notranslate">curl</code> 呼叫服務，檢查 3 筆任務的排隊、時間順序、輸出、重啟保存與停機，另測試中斷復原及逾時。測試使用專案內的暫存目錄和獨立資料庫，結束後自動清理。</p></body></html>

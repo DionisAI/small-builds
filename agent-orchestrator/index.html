@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>agent-orchestrator</title><style>body{font:16px/1.6 -apple-system,'PingFang SC',sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;color:#1d2421;background:#fbfaf7}a{color:#2f6b57}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.note{background:#fff6dd;border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px}.dim{color:#6b7570}.btn{display:inline-block;background:#2f6b57;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none}pre{background:#f0efe9;padding:12px;border-radius:8px;overflow:auto}code{font:13px ui-monospace,Menlo,monospace}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 10px}li{margin:4px 0}.card{background:#fff;border:1px solid #e3e1d9;border-radius:10px;padding:12px 16px;margin:10px 0}</style></head><body><p><a href="../">← 全部</a></p><h1>agent-orchestrator</h1><p class="note">这是一个自动化流程根据公开帖子里的需求生成的原型，没有经过人工审查。它会在你的机器上执行你配置的命令：运行前请先读源码，只在本机回环地址上使用，不要在多人共用的机器上运行——能访问那个端口的任何程序都能让它执行命令。没有附带开源许可证。</p><h2>有人提出的需求</h2><p>一位同时订阅两种编码代理的开发者，希望它们能在同一任务上分工协作，而不是再引入一个按量计费、成本高昂的中间代理。</p><h2>做了什么</h2><p>构建一个本地命令行编排器：通过可配置的命令适配器驱动两个已安装的代理命令行程序，按“规划—实现—评审”的轮转方式在共享工作目录中传递任务和结果，自身不调用任何付费接口。</p><h2>验收条件</h2><ul><li>使用两个占位脚本模拟代理时，编排器能完整跑完一次规划、实现、评审的轮转并正常退出</li><li>每一轮的输入、输出和交接内容都写入本机日志文件，可逐轮查看</li><li>代理命令和角色分配可通过配置文件更改，无需改动代码</li><li>自带的自动化测试在本机全部通过</li></ul><p class="dim">2026-12-05 由另一个独立的自动检查逐条核对通过。</p><p><a class="btn" href="source.zip">下载全部文件（zip）</a></p><h2>README.md</h2><h1>本地命令行編排器</h1>
+<p>每輪依序執行 planner、implementer、reviewer。預設由本地佔位腳本 A 規劃與評審、B 實現，第一輪就能通過。適用於 Linux 和 Python 3.10 以上，無須安裝套件。</p>
+<h2>執行與查看</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> agent-orchestrator
+python3 orchestrator.py run --config config.json --task <span class="pl-s"><span class="pl-pds">"</span>替交接流程寫一份驗證計畫<span class="pl-pds">"</span></span>
+python3 orchestrator.py show-log
+python3 orchestrator.py show-log --run RUN_ID --round 1
+python3 orchestrator.py run --config config-swapped.json --task <span class="pl-s"><span class="pl-pds">"</span>替交接流程寫一份驗證計畫<span class="pl-pds">"</span></span>
+python3 -m unittest -v</pre></div>
+<p>將 <code class="notranslate">RUN_ID</code> 換成 <code class="notranslate">run</code> 第一行印出的識別碼。<code class="notranslate">show-log</code> 預設查看最近建立的執行，可單獨或合併使用 <code class="notranslate">--run</code> 和 <code class="notranslate">--round</code>。若配置了不同的日誌目錄，查看時也傳入 <code class="notranslate">--config 該設定檔</code>。兩個示範設定只在 <code class="notranslate">roles</code> 的分配不同。測試會在專案內建立及清除獨立暫存目錄。</p>
+<h2>命令適配器</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>設定</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">agents.&lt;名稱&gt;.command</code></td>
+<td>可執行檔與引數的字串陣列，直接啟動程序。每個陣列元素各自作為一個引數，保留空白、引號與換行。</td>
+</tr>
+<tr>
+<td><code class="notranslate">input</code></td>
+<td><code class="notranslate">stdin</code> 將完整提示送到標準輸入。<code class="notranslate">file</code> 把提示寫入當輪的 <code class="notranslate">&lt;role&gt;.prompt.txt</code>，命令須使用 <code class="notranslate">{prompt_file}</code>。<code class="notranslate">arg</code> 將提示展開為命令中的 <code class="notranslate">{prompt}</code>。</td>
+</tr>
+<tr>
+<td><code class="notranslate">timeout_sec</code>、<code class="notranslate">env</code></td>
+<td>每次角色呼叫的正數逾時秒數，以及選填的字串環境變數對照表。基本環境包含系統預設 <code class="notranslate">PATH</code> 和 <code class="notranslate">LANG=C.UTF-8</code>。</td>
+</tr>
+<tr>
+<td><code class="notranslate">roles</code></td>
+<td>三個角色各自對應一個代理名稱，可共用代理。</td>
+</tr>
+<tr>
+<td><code class="notranslate">max_rounds</code>、<code class="notranslate">stop_condition.reviewer_line</code></td>
+<td>最多執行幾輪，以及通過標記。僅採用成功退出的評審輸出，逐行去除兩端空白後比對整行，區分大小寫。預設標記為 <code class="notranslate">APPROVED</code>。</td>
+</tr>
+<tr>
+<td><code class="notranslate">workspace</code>、<code class="notranslate">logs</code></td>
+<td>指定工作區與日誌根目錄。相對路徑依設定檔所在目錄解析。有多次執行時，各次有獨立的 run ID。</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p><code class="notranslate">command</code> 可使用 <code class="notranslate">{python}</code>（目前的 Python）、<code class="notranslate">{config_dir}</code>、<code class="notranslate">{workspace}</code>（本次共用工作目錄）、<code class="notranslate">{agent}</code>、<code class="notranslate">{role}</code>、<code class="notranslate">{round}</code>，以及該輸入模式適用的提示佔位符。子程序以本次工作目錄為 cwd。設定檔旁的腳本可使用 <code class="notranslate">{config_dir}/agents/example.py</code> 指定。程序也會收到 <code class="notranslate">ORCH_AGENT</code>、<code class="notranslate">ORCH_ROLE</code>、<code class="notranslate">ORCH_ROUND</code>、<code class="notranslate">ORCH_RUN_ID</code>、<code class="notranslate">ORCH_WORKSPACE</code>。</p>
+<p>要模擬第一輪退回、第二輪通過，把評審所用代理的 <code class="notranslate">env.MOCK_APPROVE_ROUND</code> 改為 <code class="notranslate">"2"</code>，並設定 <code class="notranslate">max_rounds</code> 至少為 2。佔位腳本在輸出列印其固定身分與收到的提示摘要雜湊，方便核對命令替換與實際傳入的內容。</p>
+<p>佔位腳本也支援以下 <code class="notranslate">arg</code> 寫法，可替換任一 <code class="notranslate">agents</code> 項目。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"command"</span>: [<span class="pl-s"><span class="pl-pds">"</span>{python}<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-BS<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>{config_dir}/agents/agent_b.py<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>--prompt<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>{prompt}<span class="pl-pds">"</span></span>],
+  <span class="pl-ent">"input"</span>: <span class="pl-s"><span class="pl-pds">"</span>arg<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"timeout_sec"</span>: <span class="pl-c1">5</span>
+}</pre></div>
+<h3>真實 CLI 設定示意</h3>
+<p>以下僅展示如何撰寫一個 <code class="notranslate">agents</code> 項目，預設設定、角色交換示範及全部測試皆使用專案內的佔位腳本。</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"command"</span>: [<span class="pl-s"><span class="pl-pds">"</span>/absolute/path/to/claude<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>-p<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>{prompt}<span class="pl-pds">"</span></span>],
+  <span class="pl-ent">"input"</span>: <span class="pl-s"><span class="pl-pds">"</span>arg<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"timeout_sec"</span>: <span class="pl-c1">120</span>
+}</pre></div>
+<h2>交接與日誌</h2>
+<pre lang="text" class="notranslate"><code class="notranslate">workspace/&lt;run-id&gt;/
+  task.md
+  round-1/
+    plan.md  impl.md  review.md
+    implementer.prompt.txt       （使用 file 模式的角色各有一份）
+logs/&lt;run-id&gt;/
+  run.jsonl
+  summary.json
+  round-1/
+    planner.json  implementer.json  reviewer.json
+</code></pre>
+<p>每個角色都收到原任務。實現者另收到本輪計畫，評審者收到本輪計畫與實現內容。若評審退回，下一輪規劃者還會收到上一輪完整評語。各角色成功後的 stdout 成為對應 Markdown 交接檔的內容。</p>
+<p>角色 JSON 保存代理名、展開後的命令、輸入模式與全文、stdout、stderr、實際退出碼、UTC 開始與結束時間、狀態，以及交接檔路徑與內容。失敗的角色會保留已產生的輸出，<code class="notranslate">handoff</code> 為 <code class="notranslate">null</code>。<code class="notranslate">run.jsonl</code> 依序追加執行、角色和評審事件，<code class="notranslate">summary.json</code> 記錄整次執行的狀態、輪數與 CLI 退出碼。</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th><code class="notranslate">run</code> 退出碼</th>
+<th>含義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">0</code></td>
+<td>評審通過</td>
+</tr>
+<tr>
+<td><code class="notranslate">1</code></td>
+<td>代理回傳非零，或無法啟動。原始退出碼或系統錯誤保存在角色日誌</td>
+</tr>
+<tr>
+<td><code class="notranslate">2</code></td>
+<td>參數、設定或檔案錯誤</td>
+</tr>
+<tr>
+<td><code class="notranslate">3</code></td>
+<td>已用盡輪數，評審仍未通過</td>
+</tr>
+<tr>
+<td><code class="notranslate">124</code></td>
+<td>代理逾時，終止該程序群組並保留部分輸出</td>
+</tr>
+<tr>
+<td><code class="notranslate">130</code></td>
+<td>在等待代理時按下 Ctrl+C</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table></body></html>

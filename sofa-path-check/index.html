@@ -1,0 +1,514 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>搬前量尺｜沙發搬運路徑檢查</title>
+<style>
+:root{--ink:#20382e;--muted:#54685d;--line:#d3dbcf;--paper:#f5f5ee;--green:#224c39;--rust:#a24625;--orange:#edb584;--white:#fffffb;color-scheme:light;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button,select,summary{cursor:pointer}button{border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:.55rem .85rem;font-weight:650}button:hover,button:focus-visible{border-color:var(--green);background:#eef2e9}button:disabled{cursor:default;opacity:.48}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #db9459;outline-offset:2px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#326147}button.danger{color:#a43e22}button.quiet{background:transparent}svg{display:block;max-width:100%}h1,h2,h3,p,figure{margin:0}h2{font-size:1.28rem;letter-spacing:.015em}h3{font-size:1.02rem}p{line-height:1.65}.wrap{width:min(1184px,calc(100% - 64px));margin:auto}.top{background:var(--white);border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.12em;font-size:1.16rem;text-decoration:none}.mark{background:var(--green);border-radius:8px;padding:6px;width:35px;height:35px}.top nav{display:flex;align-items:center;gap:24px;font-size:.89rem;font-weight:650}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}.save{color:var(--muted);font-size:.8rem}.save::before{content:"";display:inline-block;width:7px;height:7px;background:#679474;border-radius:50%;margin-right:6px}.hero{margin:28px 0;display:grid;grid-template-columns:1fr 1fr;background:#e9ede1;border:1px solid #d0d9c8;border-radius:16px;overflow:hidden}.intro{padding:clamp(22px,3.4vw,48px);align-self:center}.intro h1{font-family:ui-serif,serif;font-size:clamp(2.2rem,4.1vw,3.8rem);letter-spacing:-.035em;line-height:1.18;margin-bottom:14px}.intro h1 span{color:var(--rust)}.intro p{max-width:32em;font-size:.98rem;color:#41584a}.plate{color:#e1ead6;background-color:#234b3b;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:20px 20px;display:grid;place-items:center;padding:7px 12px}.plate svg{width:100%;max-height:212px}.drawing{stroke:#d0dec3;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.dimension{stroke:#edb584;stroke-width:1;fill:none}.plate text{font:600 13px system-ui;fill:#ffd3a9;letter-spacing:.04em}.workspace{display:grid;grid-template-columns:minmax(265px,.85fr) minmax(0,1.85fr);gap:20px;align-items:start}.card{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:13px;padding:22px}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.head h2, .title-with{display:flex;gap:9px;align-items:center}.icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.unit{display:inline-flex;background:#eff1e9;border:1px solid var(--line);padding:2px;border-radius:7px}.unit button{border:none;padding:3px 7px;background:transparent;font-size:.8rem;border-radius:4px}.unit button[aria-pressed="true"]{background:var(--green);color:white}.grid3,.formgrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:grid;gap:5px;font-size:.84rem;color:var(--muted);min-width:0}.box{display:flex;align-items:center;border:1px solid #bccab9;border-radius:6px;background:white;min-width:0}.box:focus-within{outline:2px solid #96ad94}.box input{min-width:0;width:100%;font-variant-numeric:tabular-nums;background:transparent;border:0;padding:9px 5px 9px 9px;outline:none;color:var(--ink)}.box small{font-size:.7rem;margin-right:6px;color:var(--muted)}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.settings{display:grid;gap:10px;margin:18px 0}.check{display:flex;align-items:center;gap:9px;font-size:.89rem;font-weight:600;cursor:pointer}.check input{accent-color:var(--green);width:17px;height:17px;margin:0}.threshold{border-top:1px solid var(--line);padding-top:14px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.88rem}.threshold .box{width:90px}.mini,.note{color:var(--muted);font-size:.82rem;line-height:1.65}.mini{margin-top:9px}.rail{display:grid;gap:16px}.method summary,details.doc summary{font-weight:700}.method p{font-size:.85rem;margin:10px 0}.method{padding:15px 20px}.count{font-size:.78rem;color:var(--muted);padding:3px 9px;border:1px solid var(--line);border-radius:20px}.addtools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.addtools button{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--green);background:#f4f6ef;font-size:.88rem;padding:10px 4px}.addtools button:hover{background:#e5ecdc}.addtools svg{width:21px;height:21px}.plus{font-weight:400;font-size:.85rem}.empty{display:grid;justify-items:center;text-align:center;border:1px dashed #b4c4af;border-radius:9px;background:#f7f8f1;padding:23px 14px;margin-top:16px;gap:5px}.empty .icon{width:40px;height:40px;color:#789773;margin-bottom:4px}.empty strong{font-size:1rem}.empty p{font-size:.86rem;color:var(--muted)}.route-card .head{margin-bottom:6px}.route-card>.note{margin-bottom:14px}.formpanel{background:#eff4e9;padding:16px;border:1px solid #bfcdb8;border-radius:9px;margin-top:14px}.formpanel h3{margin-bottom:12px}.wide{grid-column:1/-1}.plain{width:100%;min-width:0;border:1px solid #bccab9;background:white;padding:9px;border-radius:6px}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.status{font-size:.88rem;color:#813718;line-height:1.5;overflow-wrap:anywhere}.status:empty{display:none}.status:not(:empty){margin:9px 0}.route-list{list-style:none;padding:0;margin:0}.route-row{padding:14px 0;border-top:1px solid var(--line)}.rhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rhead strong{flex:1;min-width:80px;overflow-wrap:anywhere}.number{background:#eff3ea;border:1px solid var(--line);border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font-size:.76rem;font-variant-numeric:tabular-nums}.badge{border-radius:4px;font-size:.8rem;font-weight:750;padding:3px 8px;background:#e1eedf;color:#245439}.badge.near{background:#f9eccf;color:#735010}.badge.no{background:#fae4da;color:#913c26}.tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tools button{font-size:.78rem;padding:5px 9px}.result{display:flex;align-items:center;justify-content:space-between;gap:9px;background:#e8eee1;border-left:4px solid var(--green);border-radius:6px;padding:12px 14px;margin:15px 0 6px;overflow-wrap:anywhere;font-weight:730}.result strong{font-size:1.14rem}.result.no{border-color:var(--rust);background:#f9ebe2}.result.near{border-color:#a57b29;background:#f7efd9}.docs{margin-top:24px}.docgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.doc .head{margin:0 0 6px}.doc label,.date{font-size:.84rem;color:var(--muted)}.date{margin-top:10px;display:flex;align-items:center;gap:8px}.date input{max-width:100%;border:1px solid var(--line);border-radius:5px;padding:4px;background:white;color:var(--ink)}.doc details{margin-top:13px}.doc summary{color:var(--green);font-size:.9rem;cursor:pointer}pre{font:inherit;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.doc pre{font-size:.87rem;background:#f5f6ef;padding:12px;border-radius:6px}.storage{margin:20px 0 30px}.storage .actions{margin:0}.storage .head{margin-bottom:8px}.foot{padding:12px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}.symbolbank{position:absolute;width:0;height:0;overflow:hidden}.hint{color:var(--rust);font-weight:680}.printout{display:none}[hidden]{display:none!important}section,aside{scroll-margin-top:15px}
+@media(max-width:860px){.wrap{width:calc(100% - 32px)}.workspace{grid-template-columns:minmax(235px,.85fr) minmax(0,1.45fr);gap:12px}.card{padding:16px}.addtools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin:18px 0}.save{display:none}}
+@media(max-width:660px){.bar{min-height:55px}.top nav{gap:12px;font-size:.79rem}.brand{font-size:1rem;gap:6px}.mark{width:30px;height:30px}.hero,.workspace,.docgrid{grid-template-columns:1fr}.hero{margin:14px 0}.intro{padding:20px}.intro h1{font-size:2.15rem;margin-bottom:7px}.intro p{font-size:.88rem}.plate svg{height:142px}.workspace{gap:14px}.rail{gap:10px}.docs{margin-top:20px}.docgrid{gap:12px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.addtools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.addtools button{flex-direction:column;gap:3px;font-size:.8rem}.plus{display:none}.result{align-items:start}.head{gap:5px}.method{padding:12px 16px}.storage button{font-size:.84rem}}
+@media print{.top,main,.foot,.symbolbank{display:none!important}body{background:white;color:black}.printout{display:block;padding:1em}.printout pre{font-size:11pt}.printout h1{font-size:18pt}}
+</style>
+</head>
+<body>
+<svg class="symbolbank" aria-hidden="true"><defs>
+<symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V7q0-2 2-2h10q2 0 2 2v4M4 11q2 0 2 2v1h12v-1q0-2 2-2t2 2v5H2v-5q0-2 2-2zM5 18v2m14-2v2"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M3 21h18M6 20V3h12v17M8 5l7 2v12l-7 1zM12 12h1"/></symbol>
+<symbol id="i-hall" viewBox="0 0 24 24"><path d="M3 3l6 5v8l-6 5m18-18-6 5v8l6 5M9 8h6m-6 8h6M3 3v18m18-18v18"/></symbol>
+<symbol id="i-corner" viewBox="0 0 24 24"><path d="M3 21V3h18m-12 18V9h12M6 17v-7q0-4 4-4h6m-2-2 2 2-2 2"/></symbol>
+<symbol id="i-stairs" viewBox="0 0 24 24"><path d="M2 19h6v-5h5V9h5V4h4M3 12l9-9M6 3h6v6"/></symbol>
+<symbol id="i-path" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path stroke-dasharray="2.4 2.4" d="M7 18h6q5 0 5-4t-5-4h-2q-4 0-4-2t4-2h6"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#main"><svg class="icon mark" style="width:34px;height:34px;color:white" aria-hidden="true"><use href="#i-sofa"/></svg>搬前量尺</a>
+<nav aria-label="頁面導覽"><a href="#estimate">路徑估算</a><a href="#docs">測量文件</a><a href="#data">資料</a></nav>
+<span class="save" id="save-state">本機工作表</span>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="hero-title"><div class="intro"><h1 id="hero-title">沙發搬得進去嗎<span>？</span></h1>
+<p>填入沙發尺寸，再沿著搬運方向加入每一段路。量尺會試算擺法，找出最緊的位置與剩餘空間。</p></div>
+<figure class="plate"><svg viewBox="0 0 460 205" role="img" aria-labelledby="figure-title"><title id="figure-title">沙發外包長、寬、高量測示意，非等比例</title>
+<g class="drawing">
+<path fill="#6a8571" d="M65 116 120 77 356 104 302 147z"/><path fill="#4f6b58" d="m65 116 237 31v17L65 132z"/><path fill="#3a5847" d="m302 147 54-43v17l-54 43z"/>
+<path fill="#96ab90" d="M114 78V45q0-8 9-9l218 26q8 1 8 9v35l-9 7-225-27z"/><path fill="#6b866f" d="m114 45 225 26 10-6m-10 6v40"/>
+<path fill="#b3c2a7" d="m90 109 35-25q3-2 8-1l91 11-35 30z"/><path fill="#94ac90" d="m90 109 99 15v8l-99-15z"/>
+<path fill="#b3c2a7" d="m192 124 35-29 96 12-35 30z"/><path fill="#94ac90" d="m192 124 96 13v8l-96-13z"/>
+<path fill="#90a98c" d="m62 105 45-34q4-3 11-1l9 2v10l-45 36-20-2z"/><path fill="#6d896f" d="m62 105 20 3 45-36m-45 36v14"/>
+<path fill="#90a98c" d="m281 131 48-37q4-3 11-2l17 3v15l-53 40-23-4z"/><path fill="#69876b" d="m281 131 23 4 53-40m-53 40v15"/>
+<path fill="#5f795f" d="m72 134 9 1v8l-9-1zm216 28 9 1v8l-9-1zm55-37 7-5v8l-7 5z"/>
+</g><g class="dimension"><path d="m61 151 236 32m-236-37-1 10m237 22-1 10m17-14 53-40m-55 36 5 7m48-46 5 7M373 68v53m-5-53h10m-10 53h10"/></g>
+<text x="134" y="180" id="draw-length">長</text><text x="346" y="161" id="draw-width">寬</text><text x="382" y="99" id="draw-height">高</text>
+</svg></figure></section>
+<div class="workspace" id="estimate">
+<aside class="rail"><section class="card"><div class="head"><h2><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg>沙發尺寸</h2><div class="unit" role="group" aria-label="顯示單位"><button id="cm" aria-pressed="true">cm</button><button id="mm" aria-pressed="false">mm</button></div></div>
+<div class="grid3" id="sofa-inputs"></div><div class="settings"><label class="check"><input type="checkbox" id="side">可側立（以側面著地）</label><label class="check"><input type="checkbox" id="tilt">可傾斜或豎起長邊</label></div>
+<label class="threshold">安全餘量門檻<span class="box"><input id="threshold" type="number" step="any" min="0" aria-label="安全餘量門檻"><small class="unit-label">cm</small></span></label>
+<p id="sofa-error" class="status" role="alert"></p><p class="mini">量最外側的扶手、椅背與椅腳。以剛性長方體估算，不考慮拆腳或可壓縮的軟墊。</p></section>
+<details class="card method"><summary>餘量怎麼算？</summary><p>餘量是同時縮小所有通道淨尺寸後仍能通過的最大距離。負值表示至少要同時放寬多少。每段取最有利擺法，剛好貼邊為零。</p><p>負餘量為「不能通過」。從零到安全門檻以下為「勉強」，達到門檻為「能通過」。</p><p>門洞與走廊採固定姿態直送，比較旋轉截面的水平與垂直投影。牆厚只延長直送距離，假設前後有對準空間。可側立會交換寬高；可傾斜可豎起長邊，並可從允許的擺法向兩側斜轉最多 45°。</p><p>轉角假設兩臂無限長、等高且以直角相接；轉動全程都必須留得下沙發。樓梯用垂直於坡面的淨空，可傾斜時也試沿坡搬運。若有平台，同一擺法還要通過平台轉角。</p><p>各段獨立，假設有空間在段與段之間換姿。請另量把手、扶欄、轉姿空間與搬運人員站位。</p></details>
+</aside>
+<section class="card route-card" aria-labelledby="route-title"><div class="head"><h2 id="route-title"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg>搬運路徑</h2><span class="count" id="route-count">0 段</span></div><p class="note">從入口到擺放位置，依序新增沿途路段。</p>
+<div class="addtools" id="addtools" aria-label="新增路段"></div>
+<form id="editor" class="formpanel" hidden novalidate><h3 id="editor-title"></h3><div class="formgrid" id="segment-inputs"></div><p id="field-hint" class="mini"></p><div id="platform-fields"></div>
+<p class="status" id="segment-error" role="alert"></p><div class="actions"><button class="primary" id="commit" type="submit">加入路徑</button><button type="button" id="cancel">取消</button></div></form>
+<div id="empty" class="empty"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg><strong>從第一道門開始</strong><p>點選上方路段類型，填入淨尺寸後即可查看餘量。</p></div>
+<div class="result" id="result" aria-live="polite" hidden></div><ol class="route-list" id="route-list"></ol>
+</section></div>
+<section id="docs" class="docs"><div class="head"><h2>搬運文件</h2></div>
+<div class="docgrid"><article class="card doc"><h3>現場測量清單</h3><p class="note">依路段整理量測方法，保留現場填寫欄。</p><details><summary>預覽清單</summary><pre id="checklist"></pre></details><div class="actions"><button data-copy="checklist">複製清單</button><button data-print="checklist">列印清單</button></div></article>
+<article class="card doc"><h3>給物業的搬運申請</h3><p class="note">帶入沙發與路徑，詢問保險證明及搬運許可。</p><details><summary>預覽信件</summary><pre id="letter"></pre></details><div class="actions"><button data-copy="letter">複製信件</button><button data-print="letter">列印信件</button></div></article></div></section>
+<section id="data" class="card storage"><div class="head"><h2>工作表資料</h2></div><p class="note">有效的輸入會儲存在這個瀏覽器。匯入檔案會取代目前工作表。</p><div class="actions"><button id="export">匯出 JSON</button><button id="import">匯入 JSON</button><input type="file" accept=".json,application/json" id="upload" hidden><button class="quiet danger" id="clear">清除全部</button></div></section>
+<p class="status" id="feedback" role="status"></p><p class="status" id="storage-error" role="alert"></p>
+</main>
+<footer class="wrap foot">搬前量尺 · 搬運前請以現場淨尺寸複核。</footer>
+<div class="printout"><h1 id="print-title"></h1><pre id="print-text"></pre></div>
+<script type="module" id="tool">
+const halfTurn = Math.PI / 2;
+const precision = 1e-10;
+
+export const fields = {
+  door: { title: '門洞', dims: { width: '門洞淨寬', height: '門洞淨高', depth: '門框深度（選填）' } },
+  hall: { title: '直線走廊', dims: { width: '走廊淨寬', height: '走廊淨高' } },
+  corner: { title: 'L 型轉角', dims: { width: '進入側淨寬', exit: '轉出側淨寬', height: '轉角淨高' } },
+  stairs: { title: '樓梯', dims: { width: '梯段淨寬', height: '斜向頭頂淨空', angle: '梯段坡角' } }
+};
+export const landingDims = { width: '平台進入側淨寬', exit: '平台轉出側淨寬', height: '平台垂直淨高' };
+export const sofaDims = { length: '長', width: '寬', height: '高' };
+
+export function initialState() {
+  return { version: 1, unit: 'cm', threshold: 5, sofa: { length: 210, width: 90, height: 82, side: false, tilt: false }, route: [] };
+}
+
+function object(value, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error(`${label}格式錯誤`);
+}
+
+export function measure(value, label, allowZero = false) {
+  if (!Number.isFinite(value) || (allowZero ? value < 0 : value <= 0) || value > 100000) {
+    throw Error(`${label}須為${allowZero ? '零或正數' : '大於零的數字'}，上限十萬公分`);
+  }
+  return value;
+}
+
+function dimensions(data, schema) {
+  const result = {};
+  for (const [key, label] of Object.entries(schema)) {
+    if (key === 'angle') {
+      if (!Number.isFinite(data.angle) || data.angle <= 0 || data.angle >= 90) throw Error('梯段坡角須介於 0 與 90 度之間');
+      result.angle = data.angle;
+    } else if (key === 'depth' && data.depth === undefined) {
+      result.depth = 0;
+    } else {
+      result[key] = measure(data[key], label, key === 'depth');
+    }
+  }
+  return result;
+}
+
+export function checkSofa(data) {
+  object(data, '沙發');
+  if (typeof data.side !== 'boolean' || typeof data.tilt !== 'boolean') throw Error('側立與傾斜必須是布林值');
+  return { ...dimensions(data, sofaDims), side: data.side, tilt: data.tilt };
+}
+
+export function checkSegment(data) {
+  object(data, '路段');
+  if (typeof data.kind !== 'string' || !Object.hasOwn(fields, data.kind)) throw Error('無法辨識路段類型');
+  if (typeof data.name !== 'string' || data.name.length > 60) throw Error('路段名稱須為六十字內的文字');
+  const result = { kind: data.kind, name: data.name.trim(), ...dimensions(data, fields[data.kind].dims) };
+  if (data.kind === 'stairs' && data.landing !== undefined) {
+    object(data.landing, '樓梯平台');
+    result.landing = dimensions(data.landing, landingDims);
+  }
+  return result;
+}
+
+export function checkState(data) {
+  object(data, '資料');
+  if (data.version !== 1) throw Error('檔案版本不支援');
+  if (!['cm', 'mm'].includes(data.unit)) throw Error('單位必須是 cm 或 mm');
+  if (!Array.isArray(data.route) || data.route.length > 200) throw Error('路徑須為清單，最多兩百段');
+  return {
+    version: 1, unit: data.unit, threshold: measure(data.threshold, '安全門檻', true),
+    sofa: checkSofa(data.sofa), route: data.route.map((segment, index) => {
+      try { return checkSegment(segment); }
+      catch (error) { throw Error(`第 ${index + 1} 段：${error.message}`); }
+    })
+  };
+}
+
+export function importState(text) {
+  let parsed;
+  try { parsed = JSON.parse(text); }
+  catch { throw Error('JSON 格式錯誤，請選擇本工具匯出的檔案'); }
+  return checkState(parsed);
+}
+
+export function rating(margin, threshold) {
+  if (margin < 0) return '不能通過';
+  return margin >= threshold ? '能通過' : '勉強';
+}
+
+function rootBetween(start, end, fn) {
+  const positiveAtStart = fn(start) > 0;
+  for (let count = 0; count < 52; count++) {
+    const middle = (start + end) / 2;
+    if ((fn(middle) > 0) === positiveAtStart) start = middle;
+    else end = middle;
+  }
+  return (start + end) / 2;
+}
+
+export function cornerClearance(length, width, entry, exit) {
+  let limit = Math.min(entry, exit) - width;
+  if (width >= 1.5 * length) return limit;
+  const left = Math.asin(2 * width / (3 * length)) / 2;
+  const right = halfTurn - left;
+  function derivative(angle) {
+    const cosine = Math.cos(angle), sine = Math.sin(angle);
+    return exit - entry + (cosine - sine) * (width - length * (1 + sine * cosine));
+  }
+  if (derivative(left) < 0 && derivative(right) > 0) {
+    const turn = rootBetween(left, right, derivative);
+    const cosine = Math.cos(turn), sine = Math.sin(turn);
+    limit = Math.min(limit, (entry * cosine + exit * sine - width - length * sine * cosine) / (cosine + sine));
+  }
+  return limit;
+}
+
+function poses(sofa) {
+  const { length, width, height } = sofa;
+  const bases = [[length, width, height, '直立']];
+  if (sofa.side) bases.push([length, height, width, '側立']);
+  if (sofa.tilt) bases.push([width, height, length, '豎起長邊']);
+  return bases.flatMap(([along, across, up, label]) => [
+    { along, across, up, label }, { along: across, across: along, up, label: `${label}・橫向送入` }
+  ]);
+}
+
+function constraints(segment, pose, across, up, parallel) {
+  const slope = (segment.angle || 0) * Math.PI / 180;
+  const requiredHeight = parallel ? up : up * Math.cos(slope) + pose.along * Math.sin(slope);
+  let horizontal = segment.kind === 'corner'
+    ? cornerClearance(pose.along, across, segment.width, segment.exit)
+    : segment.width - across;
+  let vertical = segment.height - requiredHeight;
+  let widthLimit = segment.kind === 'corner' ? '平面轉彎' : '淨寬';
+  let heightLimit = segment.kind === 'stairs' ? '斜向頭頂淨空' : '淨高';
+  if (segment.landing) {
+    const platform = cornerClearance(pose.along, across, segment.landing.width, segment.landing.exit);
+    if (platform < horizontal) { horizontal = platform; widthLimit = '平台轉彎'; }
+    if (segment.landing.height - up < vertical) { vertical = segment.landing.height - up; heightLimit = '平台淨高'; }
+  }
+  return { horizontal, vertical, margin: Math.min(horizontal, vertical), limit: horizontal <= vertical ? widthLimit : heightLimit };
+}
+
+export function evaluate(sofaInput, segmentInput) {
+  const sofa = checkSofa(sofaInput), segment = checkSegment(segmentInput);
+  let best;
+  for (const pose of poses(sofa)) {
+    const inclines = sofa.tilt && segment.kind === 'stairs' ? [false, true] : [false];
+    for (const parallel of inclines) {
+      function sample(angle) {
+        const sine = Math.sin(angle), cosine = Math.cos(angle);
+        const across = pose.across * cosine + pose.up * sine;
+        const up = pose.up * cosine + pose.across * sine;
+        const check = constraints(segment, pose, across, up, parallel);
+        if (!best || check.margin > best.margin + precision) {
+          best = { margin: check.margin, limit: check.limit, pose: pose.label, roll: angle * 180 / Math.PI, parallel, across, up };
+        }
+        return check.horizontal - check.vertical;
+      }
+      sample(0);
+      if (!sofa.tilt) continue;
+      const end = Math.PI / 4;
+      const points = [0, Math.atan2(pose.up, pose.across), Math.atan2(pose.across, pose.up), end]
+        .filter(angle => angle <= end).sort((first, second) => first - second);
+      for (let index = 1; index < points.length; index++) {
+        const start = points[index - 1], stop = points[index];
+        const first = sample(start), last = sample(stop);
+        if (first * last < 0) sample(rootBetween(start, stop, sample));
+      }
+    }
+  }
+  best.margin = Math.round(best.margin / precision) * precision;
+  return best;
+}
+
+export function assess(state) {
+  const valid = checkState(state);
+  const results = valid.route.map(segment => {
+    const result = evaluate(valid.sofa, segment);
+    return { ...result, status: rating(result.margin, valid.threshold) };
+  });
+  const tightest = results.reduce((winner, item, index) => winner < 0 || item.margin < results[winner].margin ? index : winner, -1);
+  return { results, tightest };
+}
+const byId = id => document.getElementById(id);
+const storageKey = 'sofa-path-sheet-v1';
+const symbols = { door: 'door', hall: 'hall', corner: 'corner', stairs: 'stairs' };
+const hints = {
+  door: '門扇固定在搬運時的角度，量最窄有效開口、最低門楣及直送通道的深度。',
+  hall: '沿整段量牆面、踢腳板與突出物之間的最小寬度，並量最低橫梁下的高度。',
+  corner: '分別量進入側與轉出側的最窄淨寬，並量轉角最低處的垂直淨高。',
+  stairs: '在扶手之間量最窄處。從踏鼻連線垂直於坡面量至上方障礙；用傾角尺量坡角。'
+};
+let state = initialState(), storageBlocked = false, validSofa = true;
+let draft = null, feedbackTimer;
+function el(tag, className, text) {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (text !== undefined) item.textContent = text;
+  return item;
+}
+function say(message) {
+  byId('feedback').textContent = message;
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => { byId('feedback').textContent = ''; }, 6500);
+}
+function storageWarning(message) {
+  byId('save-state').textContent = message ? '儲存需注意' : '已儲存在本機';
+  byId('storage-error').textContent = message;
+}
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (stored !== null) {
+    try { state = importState(stored); }
+    catch (error) { storageBlocked = true; storageWarning(`本機資料損毀：${error.message}。原資料已保留；可匯入備份或清除全部。`); }
+  }
+} catch { storageWarning('本機儲存無法使用，請在關閉前匯出 JSON。'); }
+function persist() {
+  if (storageBlocked) return;
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); storageWarning(''); }
+  catch { storageWarning('無法儲存本機資料，請在關閉前匯出 JSON。'); }
+}
+const unitScale = () => state.unit === 'mm' ? 10 : 1;
+const display = value => String(Number((value * unitScale()).toFixed(7)));
+const size = value => `${display(value)} ${state.unit}`;
+function marginText(value) {
+  const scaled = value * unitScale();
+  if (scaled !== 0 && Math.abs(scaled) < 0.01) return `${scaled < 0 ? '尚欠' : '尚餘'}不到 0.01 ${state.unit}`;
+  return `${scaled > 0 ? '+' : ''}${Number(scaled.toFixed(2))} ${state.unit}`;
+}
+function numeric(label, id, value, degrees = false) {
+  const wrapper = el('label', 'field', label), box = el('span', 'box');
+  const input = el('input');
+  input.type = 'number'; input.step = 'any'; input.id = id;
+  input.value = value === undefined ? '' : degrees ? String(value) : display(value);
+  box.append(input, el('small', degrees ? '' : 'unit-label', degrees ? '度' : state.unit));
+  wrapper.append(box);
+  return wrapper;
+}
+function readNumber(id, label, options = {}) {
+  const input = byId(id);
+  if (input.validity.badInput) throw Error(`${label}請輸入數字`);
+  if (input.value.trim() === '') {
+    if (options.optional) return 0;
+    throw Error(`請填寫${label}`);
+  }
+  const value = input.valueAsNumber;
+  if (options.degrees) return value;
+  return measure(value / unitScale(), label, options.optional || options.zero);
+}
+function setupSofa() {
+  const inputs = Object.entries(sofaDims).map(([key, label]) => numeric(label, `sofa-${key}`, state.sofa[key]));
+  byId('sofa-inputs').replaceChildren(...inputs);
+  byId('threshold').value = display(state.threshold);
+  byId('side').checked = state.sofa.side; byId('tilt').checked = state.sofa.tilt;
+  validSofa = true; byId('sofa-error').textContent = '';
+}
+function readSofa() {
+  try {
+    const sofa = { side: byId('side').checked, tilt: byId('tilt').checked };
+    for (const [key, label] of Object.entries(sofaDims)) sofa[key] = readNumber(`sofa-${key}`, `沙發的${label}`);
+    const threshold = readNumber('threshold', '安全餘量門檻', { zero: true });
+    state = { ...state, sofa: checkSofa(sofa), threshold };
+    validSofa = true; byId('sofa-error').textContent = ''; persist();
+  } catch (error) { validSofa = false; byId('sofa-error').textContent = error.message; }
+  render();
+}
+function setUnit(unit) {
+  if (!validSofa) { byId('sofa-error').textContent = '請先修正尺寸或門檻，再切換單位'; return; }
+  if (unit === state.unit) return;
+  const ratio = unit === 'mm' ? 10 : 0.1;
+  document.querySelectorAll('#editor input[type=number]').forEach(input => {
+    if (input.id !== 'seg-angle' && input.value !== '') input.value = String(Number((input.valueAsNumber * ratio).toFixed(7)));
+  });
+  state.unit = unit; setupSofa(); render(); persist();
+}
+function closeEditor() {
+  draft = null; byId('editor').hidden = true; byId('segment-error').textContent = '';
+}
+function startEditor(kind, index = -1) {
+  const item = index < 0 ? {} : state.route[index];
+  draft = { kind, index };
+  const panel = byId('segment-inputs'), platform = byId('platform-fields');
+  const nameLabel = el('label', 'field wide', '路段名稱（選填）'), name = el('input', 'plain');
+  name.id = 'seg-name'; name.maxLength = 60; name.value = item.name || ''; name.placeholder = '例如：大堂入口';
+  nameLabel.append(name); panel.replaceChildren(nameLabel); platform.replaceChildren();
+  for (const [key, label] of Object.entries(fields[kind].dims)) {
+    panel.append(numeric(label, `seg-${key}`, item[key] ?? (key === 'angle' ? 30 : undefined), key === 'angle'));
+  }
+  if (kind === 'stairs') {
+    const label = el('label', 'check'), check = el('input');
+    check.id = 'has-platform'; check.type = 'checkbox'; check.checked = Boolean(item.landing);
+    label.append(check, '有直角轉折平台'); const extra = el('div', 'formgrid');
+    for (const [key, title] of Object.entries(landingDims)) extra.append(numeric(title, `platform-${key}`, item.landing?.[key]));
+    check.onchange = () => { extra.hidden = !check.checked; };
+    extra.hidden = !check.checked; platform.append(label, extra);
+  }
+  byId('field-hint').textContent = hints[kind];
+  byId('editor-title').textContent = `${index < 0 ? '新增' : '編輯'}${fields[kind].title}`;
+  byId('commit').textContent = index < 0 ? '加入路徑' : '儲存修改';
+  byId('segment-error').textContent = ''; byId('editor').hidden = false;
+  byId('seg-width').focus();
+}
+byId('editor').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const item = { kind: draft.kind, name: byId('seg-name').value };
+    for (const [key, label] of Object.entries(fields[item.kind].dims)) {
+      item[key] = readNumber(`seg-${key}`, label, { degrees: key === 'angle', optional: key === 'depth' });
+    }
+    if (item.kind === 'stairs' && byId('has-platform').checked) {
+      item.landing = {};
+      for (const [key, label] of Object.entries(landingDims)) item.landing[key] = readNumber(`platform-${key}`, label);
+    }
+    const checked = checkSegment(item);
+    if (draft.index < 0) {
+      if (state.route.length >= 200) throw Error('路段最多兩百段');
+      state.route.push(checked);
+    } else state.route[draft.index] = checked;
+    closeEditor(); render(); persist();
+  } catch (error) { byId('segment-error').textContent = error.message; }
+};
+function segmentLabel(item) { return item.name ? `${item.name}（${fields[item.kind].title}）` : fields[item.kind].title; }
+function action(label, handler, disabled = false) {
+  const button = el('button', '', label); button.type = 'button'; button.onclick = handler; button.disabled = disabled; return button;
+}
+function move(index, delta) {
+  const other = index + delta;
+  [state.route[index], state.route[other]] = [state.route[other], state.route[index]];
+  closeEditor(); render(); persist();
+}
+function dimsText(item, schema) {
+  return Object.entries(schema).map(([key, label]) => `${label.replace('（選填）', '')} ${key === 'angle' ? `${item[key]}°` : size(item[key])}`).join(' · ');
+}
+function documents() {
+  const date = new Date();
+  const today = `${date.getFullYear()} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日`;
+  const sofaSize = `${display(state.sofa.length)} × ${display(state.sofa.width)} × ${size(state.sofa.height)}`;
+  const checklist = [`日期：${today}　單位：${state.unit}`, `沙發（長 × 寬 × 高）：${sofaSize}`, '外包尺寸複量：長 ______　寬 ______　高 ______', '量最突出的固定部位，並記錄兩段之間調整姿態所需的空間。'];
+  const route = [];
+  state.route.forEach((item, index) => {
+    const title = `${index + 1}. ${segmentLabel(item)}`;
+    checklist.push('', title, hints[item.kind], `已填：${dimsText(item, fields[item.kind].dims)}`);
+    for (const [key, label] of Object.entries(fields[item.kind].dims)) checklist.push(`${label}：________ ${key === 'angle' ? '度' : state.unit}`);
+    if (item.landing) {
+      checklist.push('轉折平台：避開扶欄，量兩臂最窄處與平台最低垂直淨高。', `已填：${dimsText(item.landing, landingDims)}`);
+      for (const label of Object.values(landingDims)) checklist.push(`${label}：________ ${state.unit}`);
+    }
+    checklist.push('突出物及轉姿空間：________________');
+    route.push(title + (item.landing ? '，含轉折平台' : ''));
+  });
+  if (!state.route.length) checklist.push('', '尚未加入路段。現場路段名稱：________　淨寬：________　淨高：________');
+  byId('checklist').textContent = checklist.join('\n');
+  byId('letter').textContent = `收件者：（物業電郵）\n日期：${today}\n主旨：申請沙發搬運許可及搬運保險證明（COI）\n\n物業管理團隊您好：\n\n本人擬搬運一張外包尺寸為 ${sofaSize}（長 × 寬 × 高）的沙發。預計經過的路段如下：\n${route.join('\n') || '（路徑待補）'}\n\n敬請提供辦理搬運許可的表單、可預約時段與通道保護要求，並提供或協助向搬運公司索取搬運保險證明（COI）。請告知受保人名稱、最低保額及文件提交期限。\n\n預計搬運日期：________\n樓層及單位：________\n申請人及聯絡方式：________\n\n謝謝協助。`;
+}
+function render() {
+  for (const unit of ['cm', 'mm']) byId(unit).setAttribute('aria-pressed', String(state.unit === unit));
+  document.querySelectorAll('.unit-label').forEach(label => { label.textContent = state.unit; });
+  for (const [key, label] of Object.entries(sofaDims)) byId(`draw-${key}`).textContent = `${label} ${validSofa ? display(state.sofa[key]) : '—'}`;
+  const { route } = state, list = byId('route-list'), banner = byId('result');
+  const assessment = validSofa ? assess(state) : { results: [], tightest: -1 };
+  byId('route-count').textContent = `${route.length} 段`; byId('empty').hidden = !!route.length;
+  banner.hidden = assessment.tightest < 0;
+  function tone(status) { return status === '不能通過' ? 'no' : status === '勉強' ? 'near' : 'ok'; }
+  if (!banner.hidden) {
+    const index = assessment.tightest, result = assessment.results[index];
+    banner.className = `result ${tone(result.status)}`;
+    banner.replaceChildren(el('span', '', `最緊路段 · 第 ${index + 1} 段 ${segmentLabel(route[index])}`), el('strong', '', marginText(result.margin)));
+  }
+  list.replaceChildren();
+  route.forEach((item, index) => {
+    const row = el('li', 'route-row'), header = el('div', 'rhead'), result = assessment.results[index];
+    header.append(el('span', 'number', index + 1), el('strong', '', segmentLabel(item)));
+    if (result) header.append(el('span', `badge ${tone(result.status)}`, `${result.status}　${marginText(result.margin)}`));
+    row.append(header, el('p', 'mini', dimsText(item, fields[item.kind].dims)));
+    if (item.landing) row.append(el('p', 'mini', dimsText(item.landing, landingDims)));
+    const pose = result ? [result.pose, result.roll > 0.00001 ? `斜轉 ${Number(result.roll.toFixed(2))}°` : '', result.parallel ? '順坡搬運' : '', `限制：${result.limit}`].filter(Boolean).join(' · ') : '請先修正沙發尺寸或門檻';
+    row.append(el('p', 'note', pose));
+    const tools = el('div', 'tools');
+    tools.append(action('編輯', () => startEditor(item.kind, index)), action('上移', () => move(index, -1), !index),
+      action('下移', () => move(index, 1), index === route.length - 1), action('刪除', () => {
+        state.route.splice(index, 1); closeEditor(); render(); persist();
+      }));
+    row.append(tools); list.append(row);
+  });
+  if (validSofa) documents();
+  else for (const id of ['letter', 'checklist']) byId(id).textContent = '請先修正沙發尺寸或門檻。';
+  document.querySelectorAll('[data-print],[data-copy],#export').forEach(button => { button.disabled = !validSofa; });
+}
+for (const [kind, info] of Object.entries(fields)) {
+  const button = action('', () => startEditor(kind));
+  button.innerHTML = `<svg aria-hidden="true" class="icon"><use href="#i-${symbols[kind]}"></use></svg>`;
+  button.append(el('span', '', info.title), el('span', 'plus', '＋')); button.setAttribute('aria-label', `新增${info.title}`);
+  button.dataset.kind = kind; byId('addtools').append(button);
+}
+byId('sofa-inputs').oninput = readSofa;
+for (const id of ['side', 'tilt', 'threshold']) byId(id).oninput = readSofa;
+for (const unit of ['cm', 'mm']) byId(unit).onclick = () => setUnit(unit);
+byId('cancel').onclick = closeEditor;
+function preparePrint(title, text) {
+  byId('print-title').textContent = title; byId('print-text').textContent = text;
+}
+function fullPrint() { preparePrint('沙發搬運文件', `現場測量清單\n${byId('checklist').textContent}\n\n給物業的搬運申請\n${byId('letter').textContent}`); }
+window.onbeforeprint = () => { if (!byId('print-title').textContent) fullPrint(); };
+window.onafterprint = () => preparePrint('', '');
+for (const button of document.querySelectorAll('[data-print]')) button.onclick = () => {
+  const id = button.dataset.print;
+  preparePrint(id === 'letter' ? '給物業的搬運申請' : '現場測量清單', byId(id).textContent);
+  window.print();
+};
+for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => {
+  const text = byId(button.dataset.copy).textContent;
+  try {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const area = el('textarea'); area.value = text; document.body.append(area);
+      let copied;
+      try { area.select(); copied = document.execCommand('copy'); } finally { area.remove(); button.focus(); }
+      if (!copied) throw Error();
+    }
+    say('已複製文件'); button.textContent = '已複製';
+    setTimeout(() => { button.textContent = button.dataset.copy === 'letter' ? '複製信件' : '複製清單'; }, 1800);
+  } catch { say('無法自動複製，請開啟預覽並選取文字。'); }
+};
+byId('export').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const link = el('a'); link.href = URL.createObjectURL(blob); link.download = 'sofa-path.json';
+  document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+byId('import').onclick = () => byId('upload').click();
+byId('upload').onchange = async event => {
+  const file = event.target.files[0]; if (!file) return;
+  try {
+    if (file.size > 1000000) throw Error('檔案過大，請選擇小於一百萬位元組的工作表');
+    const next = importState(await file.text());
+    state = next; storageBlocked = false; closeEditor(); setupSofa(); persist(); render(); say('工作表已匯入');
+  } catch (error) { say(`匯入失敗：${error.message}。原工作表已保留。`); }
+  event.target.value = '';
+};
+byId('clear').onclick = () => {
+  if (!confirm('清除本機全部路段、尺寸及設定？此動作無法復原。')) return;
+  try { localStorage.removeItem(storageKey); storageBlocked = false; storageWarning(''); }
+  catch { storageWarning('無法移除本機資料；已清除目前畫面。'); }
+  state = initialState(); setupSofa(); closeEditor(); render(); say('已清除，工作表已回到初始狀態');
+};
+setupSofa(); render();
+</script>
+</body>
+</html>
+<a href="about-this-build/" style="position:fixed;right:8px;bottom:8px;z-index:2147483647;font:12px/1.4 sans-serif;background:rgba(0,0,0,.62);color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">自动生成 · 未经人工审查</a><a href="https://github.com/DionisAI/small-builds/issues/new?title=%5Bsofa-path-check%5D%20" target="_blank" rel="noopener" style="position:fixed;right:8px;bottom:34px;z-index:2147483647;font:12px/1.4 sans-serif;background:#2f6b57;color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">提意见</a>

@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#253e88">
+  <title>分區拾色 · 圖片調色工作台</title>
+  <link rel="icon" href="./mark.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./core.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>分區拾色</div>
+    <button id="project-menu" class="outline">專案管理</button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>圖片調色工作台</h1>
+      <p>框選或刷出區域，分別設定色數與抖動，即時對照並下載索引色 PNG。圖片只在你的瀏覽器內處理。</p>
+    </div><button id="replace" class="outline" hidden>更換圖片</button></div>
+    <input type="file" id="image-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    <p id="notice" role="status" hidden></p>
+    <section id="empty" class="drop-zone">
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 340 208" focusable="false">
+          <defs><linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#c5c6fa"/><stop offset="1" stop-color="#fad7ac"/>
+          </linearGradient></defs>
+          <g transform="rotate(-8 130 102)">
+            <rect x="32" y="27" width="208" height="146" rx="8" fill="#c4c9d7"/>
+            <rect x="28" y="22" width="208" height="146" rx="8" fill="#fffdf6" stroke="#253560" stroke-width="2"/>
+            <path d="M38 33h188v124H38z" fill="url(#sky)"/>
+            <circle cx="175" cy="65" r="20" fill="#f68d68"/>
+            <path d="m38 123 45-39 28 20 37-49 78 73v29H38z" fill="#727da9"/>
+            <path d="m38 143 75-40 35 18 28-14 50 25v25H38z" fill="#335981"/>
+            <path d="M38 152q64-25 105-13t83-1v19H38z" fill="#a6cbcb"/>
+          </g>
+          <g transform="rotate(7 236 136)">
+            <rect x="158" y="83" width="150" height="99" rx="6" fill="#a8aebe"/>
+            <rect x="154" y="79" width="150" height="99" rx="6" fill="#fffdf6" stroke="#253560" stroke-width="2"/>
+            <path d="M163 88h132v65H163z" fill="#d1c9ec"/>
+            <path d="M247 96h16v16h-16z" fill="#f58c68"/>
+            <path d="M163 134h16v-16h16v8h16v-15h16V99h12v15h16v11h16v9h24v19H163z" fill="#747fac"/>
+            <path d="M163 146h24v-8h16v-9h16v8h24v-7h16v8h20v5h16v10H163z" fill="#335981"/>
+            <path d="M164 160h21v9h-21z" fill="#d1c9ec"/><path d="M189 160h21v9h-21z" fill="#f58c68"/>
+            <path d="M214 160h21v9h-21z" fill="#747fac"/><path d="M239 160h21v9h-21z" fill="#335981"/>
+            <path d="M264 160h21v9h-21z" fill="#a6cbcb"/>
+          </g>
+        </svg>
+      </div>
+      <div class="drop-copy"><h2>放入第一張圖片</h2><p>拖曳到這裡，或從裝置選擇檔案。</p>
+        <button id="open-image" class="primary">選擇圖片 <span aria-hidden="true">↗</span></button>
+        <small>PNG、JPEG、GIF、WebP · 每邊最多 4096 像素</small>
+      </div>
+    </section>
+    <section id="editor" hidden>
+      <div class="workspace">
+        <div class="bench">
+          <div class="bar"><div><h2 id="filename"></h2><small id="dimensions"></small></div>
+            <div class="tools" aria-label="繪製工具">
+              <button id="rectangle" aria-pressed="true">矩形</button><button id="brush" aria-pressed="false">畫筆</button>
+            </div>
+          </div>
+          <div class="instructions"><p id="tool-hint"></p><label id="brush-control" hidden>筆寬
+            <input id="brush-size" type="range" min="1" max="256" value="24"><output id="brush-label">24 px</output>
+          </label></div>
+          <div class="compare">
+            <figure><figcaption><strong>原圖</strong><label class="toggle"><input id="overlays" type="checkbox" checked> 區域標示</label></figcaption>
+              <div class="image-well"><canvas id="surface" aria-label="在此拖曳繪製區域"></canvas></div>
+            </figure>
+            <figure><figcaption><strong>索引色預覽</strong><span id="preview-state" role="status"></span></figcaption>
+              <div class="image-well"><img id="preview" alt="目前設定產生的索引色 PNG" hidden></div>
+            </figure>
+          </div>
+          <div class="output-bar"><div><small>PNG 檔案大小</small><strong id="bytes">—</strong></div>
+            <div><small>合併色盤</small><strong id="total-colors">—</strong></div>
+            <button id="download" class="primary" disabled>下載 PNG <span aria-hidden="true">↓</span></button>
+          </div>
+          <div id="swatches" aria-label="索引色調色盤"></div>
+        </div>
+        <aside class="panel">
+          <div class="panel-heading"><h2>區域清單</h2><span id="region-count"></span></div>
+          <p class="muted">後列覆蓋前列，未覆蓋處屬於背景。</p>
+          <div id="region-list"></div>
+          <p id="budget-note" class="budget" hidden></p>
+          <div id="region-tools"><button id="up" class="outline">上移</button><button id="down" class="outline">下移</button><button id="delete" class="outline danger">刪除</button></div>
+          <div class="settings"><h2 id="settings-title">背景設定</h2>
+            <label id="name-control" hidden>區域名稱<input type="text" id="region-name" maxlength="60"></label>
+            <div class="parameters"><label>設定色數<input id="colors" type="number" min="2" max="256" step="1"></label>
+            <label>抖動演算法<select id="method"><option value="none">無</option><option value="floyd">Floyd–Steinberg</option><option value="atkinson">Atkinson</option><option value="bayer">Bayer 4×4</option></select></label></div>
+            <label class="strength">抖動強度 <output id="strength-label"></output>
+              <input id="strength" type="range" min="0" max="100" step="1"></label>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <details class="guide"><summary>色數與輸出規則</summary>
+      <p>每區只從自己最後覆蓋的像素取色。設定總和超過 256 時，各區先保留 2 色，再按額外需求比例分配；餘數大的先取，平手由前列先取。空區實用 0 色，不同區域的相同顏色會合併。</p>
+      <p>擴散誤差遇到其他區域或透明目標即捨棄。全透明像素保留透明色，半透明色也會參與量化。預覽與下載共用同一份全尺寸 PNG；動畫圖片取載入時的單格。</p>
+    </details>
+  </main>
+  <dialog id="projects"><div class="panel-heading"><h2>專案管理</h2><button id="close-menu" class="outline">關閉</button></div>
+    <p>圖片保存在此瀏覽器。JSON 只含區域與參數，可套用到相同尺寸的圖片。</p>
+    <div class="dialog-actions"><button id="export" class="outline">匯出 JSON</button><button id="import" class="outline">匯入 JSON</button><button id="clear" class="outline danger">清除全部資料</button></div>
+    <input type="file" id="json-file" accept=".json,application/json" hidden>
+    <p id="project-message" role="status"></p>
+    <div id="confirmation" hidden><p>清除這台裝置上的圖片、所有區域及參數？</p>
+      <button id="cancel-clear" class="outline">保留專案</button> <button id="confirm-clear" class="primary">確認清除</button></div>
+  </dialog>
+</body>
+</html>
+<a href="about-this-build/" style="position:fixed;right:8px;bottom:8px;z-index:2147483647;font:12px/1.4 sans-serif;background:rgba(0,0,0,.62);color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">自动生成 · 未经人工审查</a><a href="https://github.com/DionisAI/small-builds/issues/new?title=%5Bregion-palette%5D%20" target="_blank" rel="noopener" style="position:fixed;right:8px;bottom:34px;z-index:2147483647;font:12px/1.4 sans-serif;background:#2f6b57;color:#fff;padding:3px 9px;border-radius:6px;text-decoration:none">提意见</a>

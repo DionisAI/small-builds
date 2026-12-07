@@ -1,0 +1,990 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>glacier-risk-report</title><style>body{font:16px/1.6 -apple-system,'PingFang SC',sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;color:#1d2421;background:#fbfaf7}a{color:#2f6b57}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.note{background:#fff6dd;border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px}.dim{color:#6b7570}.btn{display:inline-block;background:#2f6b57;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none}pre{background:#f0efe9;padding:12px;border-radius:8px;overflow:auto}code{font:13px ui-monospace,Menlo,monospace}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 10px}li{margin:4px 0}.card{background:#fff;border:1px solid #e3e1d9;border-radius:10px;padding:12px 16px;margin:10px 0}</style></head><body><p><a href="../">← 全部</a></p><h1>glacier-risk-report</h1><p class="note">这是一个自动化流程根据公开帖子里的需求生成的调研报告，没有经过人工审查，写作时没有联网核对，其中的价格、功能和结论请自行核实。与文中提到的任何产品没有关联。</p><h2>有人提出的需求</h2><p>一位关注冰川灾害的读者想知道，是否有工具或资料可以查看并持续跟踪其他存在崩塌或溃决风险、可能造成人道灾难的冰川。</p><h2>做了什么</h2><p>写出一份调研报告，盘点全球和各主要地区公开的冰川及冰湖风险清单、监测项目和可在线查看的地图数据，说明各自覆盖范围、更新频率、风险评估方法和获取方式，并指出目前公认的高风险区域以及监测上的空白。</p><h2>验收条件</h2><ul><li>报告至少列出六个公开的冰川或冰湖风险数据来源或监测项目，并说明各自的覆盖范围和更新情况</li><li>报告按地区归纳了已被公开研究认定为高风险的冰川或冰湖</li><li>报告说明了普通读者如何用这些资源持续跟踪风险变化</li><li>报告中的每项结论都注明了依据的来源名称</li></ul><p class="dim">2026-12-07 由另一个独立的自动检查逐条核对通过。</p><p><a class="btn" href="source.zip">下载全部文件（zip）</a> <a class="btn" href="https://github.com/DionisAI/small-builds/issues/new?title=%5Bglacier-risk-report%5D%20" target="_blank" rel="noopener">提意见 / 报告问题</a></p><p class="dim">意见会公开显示在 GitHub 上；下一版会参考它们。</p><h2>report.md</h2><h1>全球冰川與冰湖風險：公開清單、監測項目與線上地圖資料盤點</h1>
+<h2>1. 範圍與方法</h2>
+<p><strong>主題</strong>：盤點全球與主要地區公開的冰川清冊、冰湖清冊、冰湖潰決洪水（GLOF）資料、監測項目與可在線查看的地圖資料；歸納已被研究或官方認定為高風險的地點；指出監測空白；並給普通讀者一套可照做的追蹤方法。</p>
+<p><strong>資料來源</strong>：撰寫時沒有網路查閱工具，全文依撰寫者自身知識寫成。所依據的資訊類型是各機構的公開報告、資料庫說明與同行評審論文，文中只寫來源名稱。（本段是撰寫者對本報告做法的說明。）</p>
+<p><strong>知識截止時間</strong>：約 2026 年中。報告撰寫於 2026 年 12 月，截止時間之後的新版本、新事件與機構改組都沒有納入。（撰寫者說明。）</p>
+<p><strong>限制</strong>（前三點與最後一點是撰寫者說明）：</p>
+<ul>
+<li>沒有逐一開啟各平台核對現況，入口名稱、版本號與更新節奏可能已變動。</li>
+<li>沒有把握的數字、年份、名單一律標為「未確認」；沒有標記的內容代表撰寫者有較高把握，但仍屬記憶而非當場查證。</li>
+<li>文中每個「來源」都是撰寫者記憶中的報告或論文名稱，沒有當場核對原文。</li>
+<li>「高風險」沒有全球統一定義。各清單使用的門檻、指標與年份不同，不能直接互相比較（來源：GAPHAZ 2017 年《山區冰川與凍土災害評估技術指引》；Emmer 與 Vilímek 2013 年冰湖危險度評估方法比較論文）。</li>
+<li>本報告不是任何地點的即時風險判斷。居住或前往下游地區的人，應以當地主管機關的警報為準。</li>
+</ul>
+<h2>2. 公開資料來源與監測項目盤點</h2>
+<p>共 16 個條目、48 個具名資料產品，分成四類：全球清單與資料庫（2.1–2.6）、衛星資料（2.7–2.8）、區域機構與方法（2.9–2.10）、國家監測單位（2.11–2.16）。一個條目含多個產品時，每個產品分開寫覆蓋範圍與更新情況。每個產品「怎麼更新、最近一次發布是何時」統一列在 2.17 總表的兩欄；撰寫者答不出的直接寫「未確認」。各條目內的陳述，依據該條目「來源名稱」一行所列的文件。</p>
+<h3>2.1 GLIMS（Global Land Ice Measurements from Space）</h3>
+<ul>
+<li><strong>覆蓋範圍</strong>：全球冰川輪廓，同一條冰川可有多個年份的輪廓。</li>
+<li><strong>更新情況</strong>：各區域研究團隊提交後陸續入庫，沒有固定週期。</li>
+<li><strong>風險評估方法</strong>：無，只提供輪廓與屬性。</li>
+<li><strong>線上地圖</strong>：可以，有冰川瀏覽器。</li>
+<li><strong>取得方式</strong>：GLIMS 官方網站的資料瀏覽器（由美國國家冰雪資料中心 NSIDC 代管），可免費下載。</li>
+<li><strong>來源名稱</strong>：GLIMS 資料庫說明文件；Raup 等人 2007 年介紹 GLIMS 資料庫的論文。</li>
+</ul>
+<h3>2.2 Randolph Glacier Inventory（RGI）</h3>
+<ul>
+<li><strong>覆蓋範圍</strong>：全球（不含南北極冰蓋本體）每條冰川一個輪廓的「快照」清冊，分 19 個一級區域。</li>
+<li><strong>更新情況</strong>：第 7 版，2023 年發布，目標年份約為 2000 年；收錄約 27 萬條冰川（精確數未確認）。前一版第 6 版於 2017 年發布。沒有固定更新週期。</li>
+<li><strong>風險評估方法</strong>：無。</li>
+<li><strong>線上地圖</strong>：本身以資料檔為主；可透過 GLIMS 瀏覽器或 GTN-G 瀏覽器查看。</li>
+<li><strong>取得方式</strong>：NSIDC 的 RGI 資料頁；另有 RGI 工作組的說明文件網站。</li>
+<li><strong>來源名稱</strong>：RGI Consortium 第 7 版使用者指南；Pfeffer 等人 2014 年《Journal of Glaciology》論文。</li>
+</ul>
+<h3>2.3 World Glacier Monitoring Service（WGMS）</h3>
+<ul>
+<li><strong>覆蓋範圍</strong>：全球實地與遙測的冰川變化觀測（「冰川變動」資料庫），包括物質平衡、末端進退、厚度變化。長期連續觀測的「參照冰川」約 60 條（未確認），集中在歐洲與北美。</li>
+<li><strong>更新情況</strong>：每年向各國通訊員徵集資料並更新資料庫；約每兩年出版一期《全球冰川變化公報》；每年發布參照冰川的初步物質平衡。</li>
+<li><strong>風險評估方法</strong>：無直接的災害評估；物質平衡是判斷冰川退縮速度的核心指標。</li>
+<li><strong>線上地圖</strong>：可以，有「冰川變動資料瀏覽器」，另有手機應用程式（名稱與現況未確認）。</li>
+<li><strong>取得方式</strong>：WGMS 官方網站的資料瀏覽器與資料庫下載頁。</li>
+<li><strong>來源名稱</strong>：WGMS《全球冰川變化公報》；WGMS「冰川變動」資料庫說明。</li>
+</ul>
+<h3>2.4 GTN-G 與 World Glacier Inventory</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>GTN-G 整合瀏覽器：範圍是全球，把 WGMS、NSIDC 與 GLIMS 的清冊、變化觀測、照片與厚度資料疊在一張圖上；隨各成員資料庫更新，本身沒有獨立版本週期。</li>
+<li>World Glacier Inventory：範圍是全球約十多萬條冰川的點位與屬性（數目未確認），依據 20 世紀中後期的航照與地圖；屬歷史資料，近年沒有大幅更新（最後更新年份未確認）。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：無。</li>
+<li><strong>線上地圖</strong>：可以，GTN-G 有整合瀏覽器。</li>
+<li><strong>取得方式</strong>：GTN-G 官方網站的資料瀏覽器；NSIDC 的 World Glacier Inventory 資料頁。</li>
+<li><strong>來源名稱</strong>：GTN-G 說明文件；NSIDC 的 World Glacier Inventory 資料說明。</li>
+</ul>
+<h3>2.5 全球冰湖資料集（Shugar 等人）</h3>
+<ul>
+<li><strong>覆蓋範圍</strong>：全球冰湖，1990 至 2018 年分五個時段，以 Landsat 影像自動判釋。只收面積大於一定門檻的湖（門檻約 0.05 平方公里，未確認）。</li>
+<li><strong>更新情況</strong>：2020 年隨論文發布一次；後續是否更新未確認。</li>
+<li><strong>風險評估方法</strong>：不評估個別湖的危險度。主要結論是全球冰湖總蓄水量在 1990 至 2018 年間增加約五成。</li>
+<li><strong>線上地圖</strong>：沒有專屬互動地圖（未確認）；資料檔可載入地理資訊軟體。</li>
+<li><strong>取得方式</strong>：NSIDC 的資料下載頁。</li>
+<li><strong>來源名稱</strong>：Shugar 等人 2020 年《Nature Climate Change》論文。</li>
+</ul>
+<h3>2.6 全球 GLOF 事件資料庫與暴露度評估</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>歷史 GLOF 事件資料庫：範圍是全球有記錄的潰決事件，含日期、湖型、洪峰與損失；2023 年發表，是否持續增補未確認。</li>
+<li>全球 GLOF 暴露度評估：範圍是全球各冰川流域下游 50 公里內的人口；2023 年發表，是一次性研究，沒有更新機制。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：暴露度評估結合湖泊狀況、下游人口與社會脆弱度，得出約 1,500 萬人暴露於 GLOF 風險，半數以上在印度、巴基斯坦、秘魯與中國；高山亞洲暴露人口最多，安地斯的相對危險度被認為受到低估。它是流域層級的評估，不對個別湖分級。</li>
+<li><strong>線上地圖</strong>：事件資料庫有網頁版查詢介面（未確認）。</li>
+<li><strong>取得方式</strong>：論文附帶的公開資料庫。</li>
+<li><strong>來源名稱</strong>：Lützow 等人 2023 年《Earth System Science Data》論文（事件資料庫）；Veh 等人 2022 年 GLOF 趨勢論文；Taylor 等人 2023 年《Nature Communications》論文（暴露度評估）。</li>
+</ul>
+<h3>2.7 Copernicus 計畫（Sentinel 衛星與相關服務）</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>Sentinel-2 光學影像：全球陸地，解析度 10 公尺；雙星運作時約每 5 天重訪一次。</li>
+<li>Sentinel-1 雷達影像：全球陸地，可穿透雲層；雙星運作時約每 6 天重訪，單星時約 12 天。其中一顆衛星 2021 年底故障，之後有新衛星補位，目前的實際重訪節奏未確認。</li>
+<li>Copernicus 氣候變遷服務的冰川資料集：全球冰川分布與物質變化；約每年更新（未確認）。</li>
+<li>Copernicus 緊急管理服務快速製圖：全球，只在災害發生且有主管機關申請啟動時才製作，不是例行產品。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：衛星資料本身不評估風險；緊急管理服務提供的是災後災情圖。</li>
+<li><strong>線上地圖</strong>：可以。Copernicus 瀏覽器可免登入瀏覽影像、比較不同日期；下載原始資料需免費註冊。</li>
+<li><strong>取得方式</strong>：Copernicus 資料空間生態系的瀏覽器；氣候變遷服務的氣候資料庫；緊急管理服務的啟動事件列表。</li>
+<li><strong>來源名稱</strong>：歐洲太空總署 Sentinel-1 與 Sentinel-2 任務說明；Copernicus 氣候變遷服務冰川資料集說明；Copernicus 緊急管理服務說明。</li>
+</ul>
+<h3>2.8 Landsat 與 NASA 衍生資料</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>Landsat 影像：全球陸地，自 1972 年起，多光譜解析度 30 公尺；Landsat 8 與 9 合計約每 8 天重訪一次。</li>
+<li>NASA ITS_LIVE 冰川流速：全球冰川與冰蓋，由 Landsat 與 Sentinel 影像對計算，時間範圍約自 1985 年起；影像對流速隨新影像持續處理，另有年度彙整鑲嵌圖。目前版本號與處理延遲未確認。</li>
+<li>NASA Worldview：全球每日衛星影像（解析度較粗；撰寫者建議用來看雲況與大範圍變化）；多數圖層在取像後數小時內上線。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：無。Shugar 等人的全球冰湖資料集與 ICIMOD 全區冰湖清冊都以 Landsat 為主要資料（來源：Shugar 等人 2020 年論文；Maharjan 等人 2018 年報告）。ITS_LIVE 流速可用來辨識躍動冰川（撰寫者推論，未確認）。</li>
+<li><strong>線上地圖</strong>：可以。Worldview 可免登入瀏覽；USGS 的 EarthExplorer 與 LandsatLook 可查歷史影像；ITS_LIVE 有線上檢視工具（現況未確認）。</li>
+<li><strong>取得方式</strong>：USGS EarthExplorer（下載需免費註冊）；NASA Worldview；ITS_LIVE 專案網站。</li>
+<li><strong>來源名稱</strong>：USGS Landsat 任務說明；NASA ITS_LIVE 專案說明與 Gardner 等人的資料集文件；NASA Worldview 說明。</li>
+</ul>
+<h3>2.9 ICIMOD（國際山地綜合發展中心）冰湖與 GLOF 資料</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>興都庫什－喜馬拉雅全區冰湖清冊：五大流域，約 2.5 萬個湖，依 2005 年前後的 Landsat 影像；2018 年出版，之後是否更新未確認。</li>
+<li>尼泊爾冰湖與 GLOF 報告：尼泊爾全境；2011 年出版，列出 21 個潛在危險冰湖，其中 6 個優先處理。</li>
+<li>三流域潛在危險冰湖報告：柯西、甘達基、卡納利流域，跨尼泊爾、中國西藏與印度，依 2015 年前後影像；2020 年出版，之後是否更新未確認。</li>
+<li>區域評估報告：全區冰凍圈、水與社會的綜合評估；2019 年與 2023 年各出版一次，不是定期產品。</li>
+<li>區域資料庫系統：上述清冊的圖層與下載入口；隨新資料集陸續上架。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：多準則篩選。先看湖的面積與擴張速度、壩體類型與坡度、與母冰川的距離、周圍冰崩與落石來源，再評估下游聚落與基礎設施，分級列出「潛在危險冰湖」。2020 年報告在三流域列出 47 個（中國西藏 25 個、尼泊爾 21 個、印度 1 個）。</li>
+<li><strong>線上地圖</strong>：可以，區域資料庫系統提供圖層瀏覽與下載。</li>
+<li><strong>取得方式</strong>：ICIMOD 區域資料庫系統；ICIMOD 出版品資料庫。</li>
+<li><strong>來源名稱</strong>：ICIMOD 2011 年《尼泊爾的冰湖與冰湖潰決洪水》；Maharjan 等人 2018 年 ICIMOD 冰湖清冊報告；ICIMOD 與 UNDP 2020 年三流域潛在危險冰湖報告；ICIMOD 2019 年《興都庫什－喜馬拉雅評估》與 2023 年《興都庫什－喜馬拉雅的水、冰、社會與生態系》報告。</li>
+</ul>
+<h3>2.10 GAPHAZ 與中亞 GLOF 計畫</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>GAPHAZ 技術指引：全球通用的評估方法，由國際冰凍圈科學協會與國際凍土協會的常設工作組撰寫；2017 年發布，是否有修訂版未確認。</li>
+<li>聯合國教科文組織中亞 GLOF 計畫：哈薩克、吉爾吉斯、塔吉克、烏茲別克；多年期計畫，約 2021 年啟動，成果以報告形式發布，結束年份與成果資料庫的更新情況未確認。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：技術指引把評估分成「易發性」（會不會發生）與「影響」（發生後淹到哪裡）兩步，再合成危險度分級，並建議用情境模擬畫出危險區圖。</li>
+<li><strong>線上地圖</strong>：無統一地圖；個別計畫有成果圖（未確認）。</li>
+<li><strong>取得方式</strong>：GAPHAZ 工作組網站的技術指引文件；各計畫的成果報告。</li>
+<li><strong>來源名稱</strong>：GAPHAZ 2017 年《山區冰川與凍土災害評估技術指引》；聯合國教科文組織中亞 GLOF 計畫文件。</li>
+</ul>
+<h3>2.11 秘魯 INAIGEM 與國家水資源局</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>INAIGEM《全國冰川清冊》：秘魯全國各山脈；2018 年發布，約 2023 年更新一次（年份未確認）。報告指出秘魯冰川面積自 1960 年代以來減少一半以上（精確比例未確認）。</li>
+<li>國家水資源局冰川與冰湖清冊：秘魯全國各山脈的冰川與冰湖；約 2014 年出版（年份未確認），之後清冊工作轉由 INAIGEM 接手，該清冊是否另有更新未確認。</li>
+<li>Palcacocha 湖監測與預警：單一湖泊及其下游的瓦拉斯市；即時監測（設備現況未確認）。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：依湖的蓄水量、壩體狀況、上方懸冰川與下游人口，篩選需要優先處理的危險冰湖；對 Palcacocha 等湖做過潰決情境模擬與危險區圖。</li>
+<li><strong>線上地圖</strong>：INAIGEM 有地理資訊入口（現況未確認）。</li>
+<li><strong>取得方式</strong>：INAIGEM 官方網站的出版品與地理入口；國家水資源局冰川與水資源單位的清冊報告。</li>
+<li><strong>來源名稱</strong>：INAIGEM《全國冰川清冊》；秘魯國家水資源局《冰川與冰湖清冊》；Somos-Valenzuela 等人 2016 年 Palcacocha 潰決模擬論文。</li>
+</ul>
+<h3>2.12 瑞士 GLAMOS 與危險冰川清冊</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>GLAMOS 觀測網：瑞士全境。約 20 條冰川有物質平衡觀測，約 100 條有末端長度觀測（數目未確認）；每年秋季公布當年結果，並出版《瑞士冰川》年報。2022 與 2023 兩年合計流失約一成冰量。</li>
+<li>瑞士冰川清冊：瑞士全境冰川輪廓；最近一版的航照年份約 2016 年（未確認），發布年份未確認；約十年改版一次（未確認）。</li>
+<li>瑞士危險冰川清冊：瑞士阿爾卑斯有歷史災害紀錄或潛在危險的冰川，約數十條（數目未確認）；首版約 2003 年整理發表，之後不定期增補，最近更新年份未確認。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：GLAMOS 只做長期觀測。危險冰川清冊依歷史事件類型（冰崩、冰湖排洪、冰川前進）分類記錄。個案的監測與撤離決策由各州主管單位負責（撰寫者推論，未確認）。</li>
+<li><strong>線上地圖</strong>：GLAMOS 資料入口有互動地圖；危險冰川清冊有網頁版（現況未確認）。</li>
+<li><strong>取得方式</strong>：GLAMOS 官方網站的資料入口與下載頁；蘇黎世聯邦理工學院水利、水文與冰川研究所的危險冰川清冊頁。</li>
+<li><strong>來源名稱</strong>：GLAMOS《瑞士冰川》年報；瑞士科學院冰凍圈觀測委員會年度新聞稿；Raymond 等人 2003 年瑞士危險冰川清冊論文（出版載體未確認）。</li>
+</ul>
+<h3>2.13 挪威 NVE（水資源與能源局）</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>物質平衡與末端變化觀測：挪威本土十多條冰川（數目未確認）；每年更新，並出版《挪威冰川學調查》報告。</li>
+<li>挪威冰川清冊：挪威本土全部冰川；2012 年版，另有依 2018 至 2019 年 Sentinel-2 影像製作的新版，下一版時間未確認。</li>
+<li>冰川湖與冰川洪水（jøkulhlaup）紀錄：挪威本土的冰川湖圖層與歷史事件；冰川湖圖層隨清冊更新，事件紀錄在事件發生後增補。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：記錄歷史冰川洪水地點，對已知會反覆排水的冰壩湖做持續觀測。</li>
+<li><strong>線上地圖</strong>：可以，NVE 的線上地圖服務有冰川與冰川湖圖層。</li>
+<li><strong>取得方式</strong>：NVE 官方網站的冰川資料入口與線上地圖；洪水與土石流警報在挪威的自然災害預警入口 Varsom 發布。</li>
+<li><strong>來源名稱</strong>：NVE《挪威冰川學調查》年度報告；Andreassen 等人 2012 年與 2022 年的挪威冰川清冊。</li>
+</ul>
+<h3>2.14 美國 USGS 冰川監測</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>基準冰川計畫：五條冰川的長期物質平衡，即阿拉斯加的 Gulkana、Wolverine、Lemon Creek，華盛頓州的 South Cascade，蒙大拿州的 Sperry；每年更新。</li>
+<li>Suicide Basin 監測：朱諾市上方 Mendenhall 冰川旁的單一冰壩湖及下游 Mendenhall 湖與河；夏季有即時水位與攝影機畫面，由 USGS、國家氣象局與阿拉斯加東南大學合作。</li>
+<li>Barry Arm 滑坡監測：阿拉斯加威廉王子灣 Barry Arm 峽灣的單一不穩定邊坡，2020 年起監測；以衛星雷達、現地儀器與地震站觀測，成果以不定期報告與公告發布，例行更新頻率未確認。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：Suicide Basin 以水位、蓄水量估算與下游河川水位預報為基礎，由國家氣象局發布洪水警報。Barry Arm 以邊坡位移速率與海嘯情境模擬評估。</li>
+<li><strong>線上地圖</strong>：有。USGS 水資源資料入口可查即時水位；國家氣象局朱諾辦公室有 Suicide Basin 監測頁。</li>
+<li><strong>取得方式</strong>：USGS 基準冰川計畫資料頁；USGS 即時水文資料入口；國家氣象局朱諾預報辦公室的監測頁；阿拉斯加州地質與地球物理調查處的 Barry Arm 頁。</li>
+<li><strong>來源名稱</strong>：USGS 基準冰川計畫說明；Kienholz 等人 2020 年 Suicide Basin 論文；Dai 等人 2020 年 Barry Arm 論文；USGS 與阿拉斯加州地質與地球物理調查處的 Barry Arm 監測報告。</li>
+</ul>
+<h3>2.15 智利水資源總局與阿根廷 IANIGLA</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>智利《公共冰川清冊》：智利全國；約 2022 年更新（未確認），前一版約 2014 年（未確認）。</li>
+<li>阿根廷《全國冰川清冊》：阿根廷安地斯全段，含岩石冰川；2018 年完成首版，之後是否有新版未確認。</li>
+<li>Cachet 2 湖水位監測：智利巴塔哥尼亞 Colonia 冰川旁的單一冰壩湖與下游 Baker 河；即時水位站（設備現況未確認）。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：兩國清冊本身不含危險度分級；Cachet 2 以水位驟降作為排洪預警訊號。</li>
+<li><strong>線上地圖</strong>：兩國清冊都有線上地圖檢視器（現況未確認）。</li>
+<li><strong>取得方式</strong>：智利水資源總局冰川與雪單位的資料入口；阿根廷全國冰川清冊官方網站。</li>
+<li><strong>來源名稱</strong>：智利水資源總局《公共冰川清冊》；IANIGLA《阿根廷全國冰川清冊》；Dussaillant 等人 2010 年 Cachet 2 論文。</li>
+</ul>
+<h3>2.16 亞洲各國的國家單位</h3>
+<ul>
+<li><strong>各產品的範圍與更新</strong>：
+<ul>
+<li>中國第二次冰川編目：中國境內冰川，依 2006 至 2011 年前後的影像；2014 年前後發布，沒有固定更新週期，第三次編目的進度未確認。資料由國家青藏高原科學數據中心發布。</li>
+<li>高山亞洲冰湖清冊（Wang 等人）：高山亞洲全區，1990 與 2018 兩期；2020 年發表，是否更新未確認。</li>
+<li>高山亞洲逐年冰湖清冊（Chen 等人）：高山亞洲全區，2008 至 2017 年逐年；2021 年發表，是否延伸到之後年份未確認。</li>
+<li>印度全國 GLOF 風險減緩計畫：印度喜馬拉雅各邦，列出需優先處理的高風險冰湖（數目未確認）；計畫核定年份與名單更新頻率均未確認。</li>
+<li>印度中央水利委員會冰湖監測：印度喜馬拉雅流域面積較大的冰湖與水體；每年 6 至 10 月按月以衛星影像更新。</li>
+<li>印度國家遙測中心冰湖圖集：印度喜馬拉雅各河流域；分流域陸續出版（出版年份未確認）。</li>
+<li>尼泊爾水文氣象局洪水預報公告：尼泊爾全國主要河川；雨季每日發布，屬持續性產品。</li>
+<li>尼泊爾水文氣象局 Imja 與 Tsho Rolpa 兩湖監測：只涵蓋這兩個做過降水位工程的湖及其下游預警站；觀測資料是否對外公開、多久更新一次、最近一次發布是何時，均未確認。</li>
+<li>不丹冰湖清冊與潛在危險冰湖重新評估：不丹全國；國家水文氣象中心約 2019 至 2021 年間發布（年份未確認），列出 17 個潛在危險冰湖（數目未確認），下次更新時間未確認。</li>
+<li>巴基斯坦氣象局 GLOF 警示：巴基斯坦北部；夏季視氣溫與天氣不定期發布。</li>
+<li>哈薩克 Kazselezashchita：阿拉木圖上方伊犁阿拉套的冰磧湖；每年融雪季巡查並預防性排水。</li>
+</ul>
+</li>
+<li><strong>風險評估方法</strong>：各產品的方法見各自的來源文件，本報告沒有逐一核對（撰寫者說明）；哈薩克採年度現地巡查（來源：聯合國教科文組織中亞 GLOF 計畫文件）。</li>
+<li><strong>線上地圖</strong>：國家青藏高原科學數據中心可查資料集；其餘多以報告與公告為主（未確認）。</li>
+<li><strong>取得方式</strong>：各單位官方網站的出版品與公告頁。</li>
+<li><strong>來源名稱</strong>：Guo 等人 2015 年中國第二次冰川編目論文；Wang 等人 2020 年《Earth System Science Data》論文；Chen 等人 2021 年《Earth System Science Data》論文；印度國家災害管理局 GLOF 管理指引；印度中央水利委員會冰湖監測報告；印度國家遙測中心冰湖圖集；尼泊爾水文氣象局公告；不丹國家水文氣象中心冰湖清冊與重新評估報告；巴基斯坦氣象局公告；聯合國教科文組織中亞 GLOF 計畫文件（關於 Kazselezashchita）。</li>
+</ul>
+<h3>2.17 總表（每個具名產品一列，共 48 列）</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>編號</th>
+<th>條目</th>
+<th>產品</th>
+<th>覆蓋範圍</th>
+<th>更新方式</th>
+<th>最近一次發布</th>
+<th>風險評估</th>
+<th>線上地圖</th>
+<th>取得入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2.1</td>
+<td>GLIMS</td>
+<td>全球冰川多期輪廓</td>
+<td>研究團隊提交後入庫，無固定週期</td>
+<td>最近一批入庫日期未確認</td>
+<td>無</td>
+<td>有</td>
+<td>GLIMS 資料瀏覽器</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.2</td>
+<td>RGI</td>
+<td>全球冰川單期輪廓</td>
+<td>不定期改版</td>
+<td>第 7 版，2023 年</td>
+<td>無</td>
+<td>間接</td>
+<td>NSIDC 資料頁</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2.3</td>
+<td>WGMS 冰川變動資料庫</td>
+<td>全球冰川變化觀測</td>
+<td>每年徵集並發布新版資料庫；公報約兩年一期</td>
+<td>最近一版資料庫與最近一期公報的年份未確認</td>
+<td>無</td>
+<td>有</td>
+<td>WGMS 資料瀏覽器</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2.4</td>
+<td>GTN-G 整合瀏覽器</td>
+<td>全球，整合多資料集</td>
+<td>隨成員資料庫同步</td>
+<td>最近同步日期未確認</td>
+<td>無</td>
+<td>有</td>
+<td>GTN-G 瀏覽器</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.4</td>
+<td>World Glacier Inventory</td>
+<td>全球點位清冊</td>
+<td>已不例行更新</td>
+<td>最後更新年份未確認</td>
+<td>無</td>
+<td>經 GTN-G</td>
+<td>NSIDC 資料頁</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2.5</td>
+<td>Shugar 等人全球冰湖資料集</td>
+<td>全球，1990–2018</td>
+<td>一次性資料集；有無後續版未確認</td>
+<td>2020 年</td>
+<td>無</td>
+<td>未確認</td>
+<td>NSIDC 下載頁</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2.6</td>
+<td>歷史 GLOF 事件資料庫</td>
+<td>全球事件</td>
+<td>隨論文發布；有無持續增補未確認</td>
+<td>2023 年</td>
+<td>無</td>
+<td>未確認</td>
+<td>論文附帶資料庫</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2.6</td>
+<td>全球 GLOF 暴露度評估</td>
+<td>全球流域下游人口</td>
+<td>一次性研究，不更新</td>
+<td>2023 年</td>
+<td>有，流域層級</td>
+<td>無</td>
+<td>論文附帶資料</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2.7</td>
+<td>Sentinel-2</td>
+<td>全球陸地</td>
+<td>例行取像，雙星約 5 天重訪</td>
+<td>最近一批日期未確認（影像每日陸續發布，請在入口查詢）</td>
+<td>無</td>
+<td>有</td>
+<td>Copernicus 瀏覽器</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2.7</td>
+<td>Sentinel-1</td>
+<td>全球陸地</td>
+<td>例行取像，雙星約 6 天、單星約 12 天</td>
+<td>最近一批日期未確認（影像每日陸續發布，請在入口查詢）</td>
+<td>無</td>
+<td>有</td>
+<td>Copernicus 瀏覽器</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2.7</td>
+<td>氣候變遷服務冰川資料集</td>
+<td>全球</td>
+<td>以新版本取代舊版，約每年一次（未確認）</td>
+<td>最近版本的年份未確認</td>
+<td>無</td>
+<td>部分</td>
+<td>氣候資料庫</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2.7</td>
+<td>緊急管理服務快速製圖</td>
+<td>全球，災後啟動</td>
+<td>主管機關申請啟動後逐案製作</td>
+<td>最近一次發布的災情圖日期未確認</td>
+<td>災後災情圖</td>
+<td>有</td>
+<td>啟動事件列表</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2.8</td>
+<td>Landsat</td>
+<td>全球陸地，1972 年起</td>
+<td>例行取像，雙星約 8 天重訪</td>
+<td>最近一批日期未確認（影像每日陸續發布，請在入口查詢）</td>
+<td>無</td>
+<td>有</td>
+<td>EarthExplorer</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2.8</td>
+<td>ITS_LIVE</td>
+<td>全球冰川流速，約 1985 年起</td>
+<td>隨新影像持續處理，另出年度彙整</td>
+<td>最近版本號與最近一期年度彙整未確認</td>
+<td>無</td>
+<td>有（未確認）</td>
+<td>ITS_LIVE 專案網站</td>
+</tr>
+<tr>
+<td>15</td>
+<td>2.8</td>
+<td>Worldview</td>
+<td>全球每日影像</td>
+<td>每日上線新影像</td>
+<td>最近一期日期未確認（每日更新，請在入口查詢）</td>
+<td>無</td>
+<td>有</td>
+<td>NASA Worldview</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2.9</td>
+<td>ICIMOD 全區冰湖清冊</td>
+<td>興都庫什－喜馬拉雅五大流域</td>
+<td>一次性報告；有無新版未確認</td>
+<td>2018 年</td>
+<td>無</td>
+<td>有</td>
+<td>區域資料庫系統</td>
+</tr>
+<tr>
+<td>17</td>
+<td>2.9</td>
+<td>ICIMOD 尼泊爾報告</td>
+<td>尼泊爾</td>
+<td>一次性報告</td>
+<td>2011 年</td>
+<td>有，多準則</td>
+<td>有</td>
+<td>出版品資料庫</td>
+</tr>
+<tr>
+<td>18</td>
+<td>2.9</td>
+<td>ICIMOD、UNDP 三流域報告</td>
+<td>柯西、甘達基、卡納利</td>
+<td>一次性報告；有無新版未確認</td>
+<td>2020 年</td>
+<td>有，多準則</td>
+<td>有</td>
+<td>出版品資料庫</td>
+</tr>
+<tr>
+<td>19</td>
+<td>2.9</td>
+<td>ICIMOD 區域評估報告</td>
+<td>全區</td>
+<td>不定期出版</td>
+<td>2023 年</td>
+<td>綜合評估</td>
+<td>無</td>
+<td>出版品資料庫</td>
+</tr>
+<tr>
+<td>20</td>
+<td>2.9</td>
+<td>ICIMOD 區域資料庫系統</td>
+<td>上述清冊的圖層</td>
+<td>有新資料集時上架</td>
+<td>最近一次上架日期未確認</td>
+<td>無</td>
+<td>有</td>
+<td>區域資料庫系統</td>
+</tr>
+<tr>
+<td>21</td>
+<td>2.10</td>
+<td>GAPHAZ 技術指引</td>
+<td>全球方法</td>
+<td>一次性文件；有無修訂未確認</td>
+<td>2017 年</td>
+<td>方法本身</td>
+<td>無</td>
+<td>工作組文件</td>
+</tr>
+<tr>
+<td>22</td>
+<td>2.10</td>
+<td>教科文組織中亞 GLOF 計畫</td>
+<td>中亞四國</td>
+<td>計畫期間不定期發布報告</td>
+<td>最近一份報告的日期未確認</td>
+<td>有，示範流域</td>
+<td>未確認</td>
+<td>計畫報告</td>
+</tr>
+<tr>
+<td>23</td>
+<td>2.11</td>
+<td>INAIGEM 全國冰川清冊</td>
+<td>秘魯</td>
+<td>不定期改版</td>
+<td>約 2023 年（未確認）</td>
+<td>有，危險冰湖篩選</td>
+<td>未確認</td>
+<td>INAIGEM 入口</td>
+</tr>
+<tr>
+<td>24</td>
+<td>2.11</td>
+<td>秘魯國家水資源局清冊</td>
+<td>秘魯冰川與冰湖</td>
+<td>一次性清冊，之後由 INAIGEM 接手</td>
+<td>約 2014 年（未確認）</td>
+<td>部分</td>
+<td>未確認</td>
+<td>清冊報告</td>
+</tr>
+<tr>
+<td>25</td>
+<td>2.11</td>
+<td>Palcacocha 監測與預警</td>
+<td>單一湖與瓦拉斯</td>
+<td>現地儀器即時觀測，公告不定期</td>
+<td>最近一次公告未確認</td>
+<td>有，情境模擬</td>
+<td>未確認</td>
+<td>INAIGEM 與市政府公告</td>
+</tr>
+<tr>
+<td>26</td>
+<td>2.12</td>
+<td>GLAMOS 觀測網</td>
+<td>瑞士</td>
+<td>每年秋季公布，並出年報</td>
+<td>2025 年秋季（截至知識截止時）</td>
+<td>無</td>
+<td>有</td>
+<td>GLAMOS 資料入口</td>
+</tr>
+<tr>
+<td>27</td>
+<td>2.12</td>
+<td>瑞士冰川清冊</td>
+<td>瑞士</td>
+<td>約十年改版一次（未確認）</td>
+<td>航照年份約 2016 年（未確認）；發布年份未確認</td>
+<td>無</td>
+<td>有</td>
+<td>GLAMOS 資料入口</td>
+</tr>
+<tr>
+<td>28</td>
+<td>2.12</td>
+<td>瑞士危險冰川清冊</td>
+<td>瑞士阿爾卑斯</td>
+<td>不定期增補</td>
+<td>最近一次增補日期未確認（首版約 2003 年）</td>
+<td>有，歷史事件分類</td>
+<td>未確認</td>
+<td>研究所清冊頁</td>
+</tr>
+<tr>
+<td>29</td>
+<td>2.13</td>
+<td>NVE 物質平衡觀測</td>
+<td>挪威</td>
+<td>每年出報告</td>
+<td>最近一期的年份未確認</td>
+<td>無</td>
+<td>有</td>
+<td>NVE 資料入口</td>
+</tr>
+<tr>
+<td>30</td>
+<td>2.13</td>
+<td>挪威冰川清冊</td>
+<td>挪威</td>
+<td>不定期改版</td>
+<td>依 2018–2019 年影像的版本，2022 年發表</td>
+<td>無</td>
+<td>有</td>
+<td>NVE 線上地圖</td>
+</tr>
+<tr>
+<td>31</td>
+<td>2.13</td>
+<td>NVE 冰川湖與洪水紀錄</td>
+<td>挪威</td>
+<td>冰川湖圖層隨清冊改版，事件發生後增補</td>
+<td>最近一次增補未確認</td>
+<td>有，事件紀錄</td>
+<td>有</td>
+<td>NVE 線上地圖</td>
+</tr>
+<tr>
+<td>32</td>
+<td>2.14</td>
+<td>USGS 基準冰川</td>
+<td>美國五條冰川</td>
+<td>每年釋出資料</td>
+<td>最近一次釋出的年份未確認</td>
+<td>無</td>
+<td>有</td>
+<td>USGS 資料頁</td>
+</tr>
+<tr>
+<td>33</td>
+<td>2.14</td>
+<td>Suicide Basin 監測</td>
+<td>朱諾單一冰壩湖</td>
+<td>夏季即時水位與影像</td>
+<td>2025 年夏季（截至知識截止時）</td>
+<td>有，水位預警</td>
+<td>有</td>
+<td>氣象局監測頁</td>
+</tr>
+<tr>
+<td>34</td>
+<td>2.14</td>
+<td>Barry Arm 監測</td>
+<td>單一邊坡</td>
+<td>不定期報告與公告</td>
+<td>最近一份報告的日期未確認</td>
+<td>有，位移與海嘯情境</td>
+<td>未確認</td>
+<td>州地質單位頁</td>
+</tr>
+<tr>
+<td>35</td>
+<td>2.15</td>
+<td>智利公共冰川清冊</td>
+<td>智利</td>
+<td>不定期改版</td>
+<td>約 2022 年（未確認）</td>
+<td>無</td>
+<td>未確認</td>
+<td>水資源總局入口</td>
+</tr>
+<tr>
+<td>36</td>
+<td>2.15</td>
+<td>阿根廷全國冰川清冊</td>
+<td>阿根廷</td>
+<td>改版方式未確認</td>
+<td>2018 年首版是撰寫者所知的最後版本；之後是否有新版未確認</td>
+<td>無</td>
+<td>未確認</td>
+<td>清冊官方網站</td>
+</tr>
+<tr>
+<td>37</td>
+<td>2.15</td>
+<td>Cachet 2 水位監測</td>
+<td>單一冰壩湖</td>
+<td>水位站即時觀測</td>
+<td>最近一筆水位資料時間未確認</td>
+<td>有，水位預警</td>
+<td>未確認</td>
+<td>水資源總局入口</td>
+</tr>
+<tr>
+<td>38</td>
+<td>2.16</td>
+<td>中國第二次冰川編目</td>
+<td>中國</td>
+<td>一次性編目；第三次進度未確認</td>
+<td>2014 年前後</td>
+<td>無</td>
+<td>有</td>
+<td>國家青藏高原科學數據中心</td>
+</tr>
+<tr>
+<td>39</td>
+<td>2.16</td>
+<td>Wang 等人高山亞洲冰湖清冊</td>
+<td>高山亞洲，1990 與 2018 兩期</td>
+<td>一次性資料集；有無新版未確認</td>
+<td>2020 年</td>
+<td>無</td>
+<td>未確認</td>
+<td>論文附帶資料</td>
+</tr>
+<tr>
+<td>40</td>
+<td>2.16</td>
+<td>Chen 等人逐年冰湖清冊</td>
+<td>高山亞洲，2008–2017</td>
+<td>一次性資料集；有無延伸未確認</td>
+<td>2021 年</td>
+<td>無</td>
+<td>未確認</td>
+<td>論文附帶資料</td>
+</tr>
+<tr>
+<td>41</td>
+<td>2.16</td>
+<td>印度 GLOF 風險減緩計畫</td>
+<td>印度喜馬拉雅各邦</td>
+<td>名單更新方式未確認</td>
+<td>名單最近一次發布日期未確認</td>
+<td>有，高風險名單</td>
+<td>未確認</td>
+<td>國家災害管理局公告</td>
+</tr>
+<tr>
+<td>42</td>
+<td>2.16</td>
+<td>印度中央水利委員會冰湖監測</td>
+<td>印度喜馬拉雅大型冰湖</td>
+<td>每年 6–10 月按月出報告</td>
+<td>最近一期日期未確認</td>
+<td>面積變化監測</td>
+<td>未確認</td>
+<td>委員會監測報告</td>
+</tr>
+<tr>
+<td>43</td>
+<td>2.16</td>
+<td>印度國家遙測中心冰湖圖集</td>
+<td>印度喜馬拉雅各流域</td>
+<td>分流域陸續出版</td>
+<td>最近一冊的年份未確認</td>
+<td>無</td>
+<td>未確認</td>
+<td>中心出版品</td>
+</tr>
+<tr>
+<td>44</td>
+<td>2.16</td>
+<td>尼泊爾水文氣象局洪水預報公告</td>
+<td>尼泊爾主要河川</td>
+<td>雨季每日發布</td>
+<td>最近一期日期未確認</td>
+<td>洪水預警</td>
+<td>未確認</td>
+<td>水文氣象局公告</td>
+</tr>
+<tr>
+<td>45</td>
+<td>2.16</td>
+<td>尼泊爾 Imja 與 Tsho Rolpa 監測</td>
+<td>兩個湖與下游預警站</td>
+<td>更新方式未確認</td>
+<td>最近一次發布日期未確認</td>
+<td>水位預警</td>
+<td>未確認</td>
+<td>水文氣象局公告</td>
+</tr>
+<tr>
+<td>46</td>
+<td>2.16</td>
+<td>不丹冰湖清冊與重新評估</td>
+<td>不丹</td>
+<td>不定期</td>
+<td>約 2019–2021 年（未確認）</td>
+<td>有，潛在危險名單</td>
+<td>未確認</td>
+<td>國家水文氣象中心出版品</td>
+</tr>
+<tr>
+<td>47</td>
+<td>2.16</td>
+<td>巴基斯坦氣象局 GLOF 警示</td>
+<td>巴基斯坦北部</td>
+<td>夏季視天氣不定期發布</td>
+<td>最近一則日期未確認</td>
+<td>警示</td>
+<td>未確認</td>
+<td>氣象局公告</td>
+</tr>
+<tr>
+<td>48</td>
+<td>2.16</td>
+<td>哈薩克 Kazselezashchita</td>
+<td>阿拉木圖上方冰磧湖</td>
+<td>每年融雪季巡查並發公告</td>
+<td>最近一則公告日期未確認</td>
+<td>年度現地巡查</td>
+<td>未確認</td>
+<td>機構公告</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>3. 各地區被認定為高風險的冰川與冰湖</h2>
+<p>本節依撰寫者自身知識整理。3.1 至 3.7 共 19 個地點條目，入選標準是：有具名研究或主管機構針對該地點本身，評估或公告為高危險或需優先監測。只有流域或區域層級認定的放在 3.10；只有災後紀錄的放在 3.8；撰寫者無法指出具名來源的放在 3.9。被認定過不等於目前仍處於高風險，部分地點已做過降水位工程（本段是撰寫者說明）。</p>
+<h3>3.1 興都庫什－喜馬拉雅</h3>
+<ul>
+<li><strong>Imja Tsho（尼泊爾，聖母峰地區）</strong>：ICIMOD 2011 年報告點名為六個優先處理的湖之一。2016 年由尼泊爾水文氣象局、尼泊爾陸軍與 UNDP 合作把水位降低約 3.4 公尺（來源：ICIMOD 2011 年《尼泊爾的冰湖與冰湖潰決洪水》；UNDP 尼泊爾社區洪水與 GLOF 減災計畫文件）。</li>
+<li><strong>Tsho Rolpa（尼泊爾，羅瓦陵谷）</strong>：ICIMOD 2011 年報告點名為優先處理；更早之前尼泊爾水文氣象局已認定危險，於 2000 年完成降水位約 3 公尺的工程並設預警（來源：ICIMOD 2011 年報告；尼泊爾水文氣象局 Tsho Rolpa 工程報告）。</li>
+<li><strong>Thulagi、Lower Barun、Lumding、West Chamlang（尼泊爾）</strong>：ICIMOD 2011 年報告逐一點名，與前兩者合為六個優先湖（來源：ICIMOD 2011 年報告）。</li>
+<li><strong>Thorthormi 湖（不丹，Lunana 地區）</strong>：不丹政府與 UNDP 的 GLOF 減災計畫點名此湖並人工降水位，施工年份約 2008 至 2012 年（未確認）（來源：UNDP 不丹 GLOF 減災計畫文件；不丹國家水文氣象中心報告）。</li>
+<li><strong>Raphstreng 湖（不丹，Lunana 地區）</strong>：1994 年鄰湖潰決後，不丹政府點名此湖並於 1990 年代後期降水位（年份未確認）（來源：不丹國家水文氣象中心報告）。</li>
+<li><strong>South Lhonak 湖（印度錫金）</strong>：Sattar 等人 2021 年的潰決情境模擬論文在災前點名此湖有高潰決風險。該湖 2023 年 10 月潰決（來源：Sattar 等人 2021 年《Geomorphology》論文；Sattar 等人 2025 年《Science》論文）。</li>
+<li><strong>Cirenmaco 湖（中國西藏波曲流域，下游為尼泊爾）</strong>：Wang 等人 2018 年的論文專門評估此湖，認定它有再次潰決的高危險。該湖 1981 年發生過一次潰決，這項認定針對的是未來，不是對 1981 年洪水的預判（來源：Wang 等人 2018 年《Geomorphology》Cirenmaco 危險度評估論文）。</li>
+<li><strong>Shisper 冰川冰壩湖（巴基斯坦罕薩，哈桑阿巴德）</strong>：2019 年冰川躍動堵河後，巴基斯坦氣象局針對此湖發布過 GLOF 警示（來源：巴基斯坦氣象局 GLOF 警示公告）。</li>
+</ul>
+<h3>3.2 安地斯</h3>
+<ul>
+<li><strong>Palcacocha 湖（秘魯，瓦拉斯市上方）</strong>：秘魯國家水資源局與 INAIGEM 把此湖列為需優先監測的危險湖，設有虹吸排水與預警；Somos-Valenzuela 等人模擬了「再次潰決」的淹沒範圍，認定瓦拉斯市區有高危險。該湖 1941 年發生過一次潰決，造成瓦拉斯約 1,800 人以上死亡（各來源數字不一）；上述認定針對的是未來再次潰決，不是對 1941 年洪水的預判（來源：秘魯國家水資源局清冊；INAIGEM 公告；Somos-Valenzuela 等人 2016 年《Hydrology and Earth System Sciences》論文）。</li>
+<li><strong>513 湖（秘魯，卡瓦斯上方）</strong>：秘魯冰川與水資源單位在 1990 年代初點名危險並開鑿隧道降水位；2010 年冰崩入湖仍引發洪水（來源：Reynolds 等人 1998 年 513 湖排水隧道工程論文；Schneider 等人 2014 年《Advances in Geosciences》論文）。</li>
+</ul>
+<h3>3.3 阿爾卑斯</h3>
+<ul>
+<li><strong>Birch 冰川（瑞士瓦萊州，Blatten 上方）</strong>：瓦萊州自然災害主管單位在 2025 年 5 月崩塌前點名危險並下令全村撤離；隨後冰岩崩塌掩埋 Blatten 大部分（來源：瓦萊州政府 2025 年 5 月公告）。</li>
+<li><strong>Plaine Morte 冰川的冰緣湖（瑞士伯恩州）</strong>：伯恩州自然災害主管單位與 Lenk 鎮把此湖公告為需監測的災害源，認定湖水排洪會危及 Lenk，並設置預警與人工排水道（來源：伯恩州自然災害主管單位與 Lenk 鎮公告）。</li>
+<li><strong>下格林德瓦冰川湖（瑞士伯恩州）</strong>：Werder 等人專門評估此湖，認定湖水潰決會危及下游河谷，需要採取對策（來源：Werder 等人 2010 年《Natural Hazards and Earth System Sciences》論文）。</li>
+<li><strong>Trift 冰川（瑞士瓦萊州，Weissmies）</strong>：瓦萊州在崩落前以雷達監測並點名其不穩定冰體；2017 年 9 月在預警與撤離下部分崩落（來源：瓦萊州政府公告；蘇黎世聯邦理工學院水利、水文與冰川研究所的監測報告）。</li>
+<li><strong>Planpincieux 冰川（義大利奧斯塔谷，大喬拉斯峰）</strong>：奧斯塔谷自治區與 Fondazione Montagna sicura 點名其冰崩危險，以雷達與攝影持續監測，並多次封閉谷地道路（來源：奧斯塔谷自治區公告；Fondazione Montagna sicura 監測報告）。</li>
+<li><strong>Tête Rousse 冰川（法國白朗峰山區）</strong>：1892 年冰內水囊潰決造成約 175 人死亡。2010 年格勒諾布爾的冰川研究團隊再次探測到水囊並點名危險，上薩瓦省政府下令人工抽水（來源：Vincent 等人 2012 年 Tête Rousse 論文；上薩瓦省政府公告）。</li>
+</ul>
+<h3>3.4 阿拉斯加與加拿大</h3>
+<ul>
+<li><strong>Suicide Basin（阿拉斯加朱諾，Mendenhall 冰川）</strong>：2011 年首次排洪後，國家氣象局與 USGS 把此湖列為需監測的冰壩湖，國家氣象局針對其排洪發布洪水警報；2023、2024 年連續創下洪水紀錄，2025 年再度刷新（2025 年細節未確認）（來源：國家氣象局朱諾預報辦公室公告；Kienholz 等人 2020 年論文；USGS 監測說明）。</li>
+<li><strong>Barry Arm（阿拉斯加威廉王子灣）</strong>：Dai 等人點名這處冰川退縮後失去支撐的邊坡可能引發海嘯；USGS 與阿拉斯加州地質單位據此設立監測並發布公眾警示（來源：Dai 等人 2020 年《Geophysical Research Letters》論文；USGS 與阿拉斯加州地質與地球物理調查處監測報告）。</li>
+<li>加拿大沒有符合本節條件的項目；撰寫者所知的加拿大地點都只有事件紀錄，見 3.8（撰寫者說明）。</li>
+</ul>
+<h3>3.5 中亞</h3>
+<ul>
+<li>中亞沒有符合本節條件的項目；撰寫者所知的中亞地點見 3.8、3.9 與 3.10（撰寫者說明）。</li>
+</ul>
+<h3>3.6 高加索</h3>
+<ul>
+<li>高加索沒有符合本節條件的項目；撰寫者所知的高加索地點見 3.8 與 3.9（撰寫者說明）。</li>
+</ul>
+<h3>3.7 冰島</h3>
+<ul>
+<li><strong>Grímsvötn 與 Skaftá 冰下湖、Katla 火山冰蓋</strong>：冰島氣象局逐一點名為需持續監測的冰川洪水來源，並針對這些洪水發布警報（來源：冰島氣象局冰川洪水監測說明）。</li>
+</ul>
+<h3>3.8 已發生事件（供參考，非事前高風險認定）</h3>
+<p>以下地點只列事件紀錄或事後分析，不屬於事前的高風險認定（撰寫者說明）。</p>
+<ul>
+<li><strong>Thame 上方的小型冰湖（尼泊爾）</strong>：2024 年 8 月潰決沖毀部分村落；事後分析指出這些湖因面積太小而不在既有危險湖名單上（來源：ICIMOD 對 Thame 事件的事後分析）。</li>
+<li><strong>Luggye 湖（不丹）</strong>：1994 年潰決，洪水沿 Pho Chhu 下洩至 Punakha（來源：ICIMOD 2001 年不丹冰川與冰湖清冊的事件回顧）。</li>
+<li><strong>Cachet 2 湖（智利巴塔哥尼亞）</strong>：2008 年起反覆排洪；智利水資源總局事後設水位站監測（來源：Dussaillant 等人 2010 年《Natural Hazards》論文；智利水資源總局公告）。</li>
+<li><strong>Gorner 湖（瑞士瓦萊州）</strong>：冰壩湖幾乎每年夏季排水（來源：Huss 等人 2007 年《Journal of Glaciology》Gorner 湖排洪論文）。</li>
+<li><strong>Marmolada 冰川（義大利多洛米蒂）</strong>：2022 年 7 月冰崩造成 11 人死亡（來源：義大利國民保護部門事故通報）。</li>
+<li><strong>Belvedere 冰川（義大利馬庫尼亞加）</strong>：2002 年出現大型冰面湖，當局緊急抽排，湖未潰決（來源：Kääb 等人 2004 年 Belvedere 冰川災害論文）。</li>
+<li><strong>Devdoraki 冰川（喬治亞，卡茲別克山）</strong>：2014 年冰岩崩塌兩度堵塞 Dariali 峽谷與跨境公路；事後喬治亞國家環境局設站監測（來源：喬治亞國家環境局報告）。</li>
+<li><strong>Snow 冰川冰壩湖、Hidden Creek 湖、Valdez 冰川湖（阿拉斯加）</strong>：有週期性排洪紀錄（來源：Rick 等人 2023 年阿拉斯加冰壩湖排水論文；Post 與 Mayo 1971 年 USGS 阿拉斯加冰壩湖圖集）。</li>
+<li><strong>Elliot Creek（加拿大卑詩省）</strong>：2020 年山崩衝入冰湖引發洪水（來源：Geertsema 等人 2022 年《Geophysical Research Letters》論文）。</li>
+<li><strong>Lowell 冰川與 Donjek 冰川（加拿大育空）</strong>：躍動冰川曾堵河成湖（來源：Clague 與 Rampton 1982 年論文；Kochtitzky 等人 2020 年論文）。</li>
+<li><strong>Teztor 湖（吉爾吉斯 Ala-Archa 谷）</strong>：2012 年潰決（來源：Erokhin 等人關於 Teztor 事件的論文，出版年份未確認）。</li>
+<li><strong>Merzbacher 湖（吉爾吉斯，Inylchek 冰川）</strong>：幾乎每年排洪（來源：Glazirin 2010 年論文；Ng 與 Liu 2009 年論文）。</li>
+<li><strong>Shakhimardan（烏茲別克飛地，上游在吉爾吉斯）</strong>：1998 年冰湖潰決造成百人以上死亡（來源：聯合國教科文組織中亞 GLOF 計畫文件）。</li>
+<li><strong>Dasht 村（塔吉克帕米爾）</strong>：2002 年因小型冰湖潰決受災（來源：Mergili 與 Schneider 2011 年論文的事件回顧）。</li>
+<li><strong>Kolka 冰川（俄羅斯北奧塞梯）</strong>：2002 年冰岩崩塌造成約 125 人死亡（來源：Huggel 等人 2005 年論文；Evans 等人 2009 年論文）。</li>
+<li><strong>Shovi（喬治亞拉恰）</strong>：2023 年 8 月發生土石流災害（來源：喬治亞國家環境局事後報告）。</li>
+</ul>
+<h3>3.9 待查</h3>
+<p>本小節各項都是撰寫者推論，未確認；全部不列入高風險清單。</p>
+<ul>
+<li><strong>Petrov 湖（吉爾吉斯，Ak-Shyirak 山塊）</strong>：撰寫者推論，未確認：Janský 等人 2010 年的論文討論過此湖的潰決危險，但撰寫者無法確定其結論是否評為高危險或列為需優先監測。</li>
+<li><strong>Bashkara 冰湖（俄羅斯卡巴爾達－巴爾卡爾，厄爾布魯士地區）</strong>：撰寫者推論，未確認：Petrakov 等人 2012 年的論文監測並模擬過此湖的潰決情境，但撰寫者無法確定其結論是否評為高危險；該湖可能已於 2017 年 9 月潰決。</li>
+<li><strong>Adygine 湖群（吉爾吉斯 Ala-Archa 谷，比什凱克上游）</strong>：撰寫者推論，未確認：Falátková 等人 2019 年的論文評估過此湖群的潰決易發性，但撰寫者無法確定其結論是否把它列為高危險。</li>
+<li><strong>Galongco 與 Jialongco（中國西藏波曲流域）</strong>：撰寫者推論，未確認：兩湖可能被跨境流域研究列為危險湖，Jialongco 可能做過降水位工程。</li>
+<li><strong>Parón、Safuna Alta、Rajucolta、Tullparaju、Cuchillacocha（秘魯布蘭卡山脈）</strong>：撰寫者推論，未確認：這些湖可能做過降水位或加固工程，是否在現行官方優先名單上不明。</li>
+<li><strong>Summit 湖與 Tulsequah 冰川冰壩湖（加拿大卑詩省）</strong>：撰寫者推論，未確認：兩處可能有週期性排洪。</li>
+<li><strong>Gerkhozhan 谷（俄羅斯，Tyrnyauz 上方）</strong>：撰寫者推論，未確認：此地可能在 2000 年發生過冰川區土石流災害。</li>
+<li><strong>Medvezhiy 冰川（塔吉克帕米爾）</strong>：撰寫者推論，未確認：此冰川可能是曾堵出冰壩湖的躍動冰川。</li>
+</ul>
+<h3>3.10 區域層級的評估（不作為個別地點的依據）</h3>
+<ul>
+<li><strong>東喜馬拉雅</strong>：高山亞洲未來 GLOF 風險最高的區段（來源：Zheng 等人 2021 年《Nature Climate Change》論文）。</li>
+<li><strong>高山亞洲與安地斯的暴露度</strong>：以下游人口暴露度計，高山亞洲居全球之首，巴基斯坦北部流域名列前茅；安地斯的危險度相對被低估（來源：Taylor 等人 2023 年《Nature Communications》論文）。</li>
+<li><strong>喜馬拉雅三大流域</strong>：柯西、甘達基、卡納利流域共有 47 個潛在危險冰湖，名單見該報告，本報告只在 3.1 列出撰寫者能確定被點名的湖（來源：ICIMOD 與 UNDP 2020 年報告）。</li>
+<li><strong>玻利維亞安地斯</strong>：有 25 個冰湖對下游聚落或設施構成威脅，名單見該論文，本報告不列個別湖名（來源：Cook 等人 2016 年《The Cryosphere》論文）。</li>
+<li><strong>帕米爾西南部（塔吉克）</strong>：以遙測與地形分析做了區域性的危險冰湖篩選，名單見該論文（來源：Mergili 與 Schneider 2011 年《Natural Hazards and Earth System Sciences》論文）。</li>
+<li><strong>阿拉木圖上方的伊犁阿拉套（哈薩克）</strong>：當地冰磧湖由 Kazselezashchita 整體列管並每年預防性排水，1963、1973、1977 年曾發生嚴重土石流；本報告無法點出個別湖名（來源：Kazselezashchita 年度公告；聯合國教科文組織中亞 GLOF 計畫文件）。</li>
+<li><strong>智利中部與巴塔哥尼亞</strong>：冰湖數量與面積快速增加（來源：Wilson 等人 2018 年《Global and Planetary Change》論文）。</li>
+</ul>
+<h2>4. 監測上的空白</h2>
+<ol>
+<li><strong>實地觀測集中在歐美。</strong> 長期物質平衡序列多數在歐洲與北美，其他山區的長序列少；全球物質變化的估算需要靠衛星觀測補足（來源：WGMS《全球冰川變化公報》；Hugonnet 等人 2021 年《Nature》論文；GlaMBIE 團隊 2025 年《Nature》論文）。</li>
+<li><strong>小湖被門檻濾掉。</strong> Shugar 等人的全球資料集設有面積下限；2024 年 Thame 事件顯示既有危險湖名單之外的小湖也能造成嚴重損失（來源：Shugar 等人 2020 年論文的方法說明；ICIMOD 對 Thame 事件的事後分析）。</li>
+<li><strong>看不見的水體沒有清冊。</strong> 冰內水囊、冰下湖與躍動冰川臨時堵出的湖，無法用光學影像例行判釋（來源：Vincent 等人 2012 年 Tête Rousse 論文；GAPHAZ 2017 年技術指引）。</li>
+<li><strong>湖水體積多為估算。</strong> 實測水深的湖很少，多數蓄水量用面積－體積經驗式推算，誤差很大，直接影響洪峰模擬（來源：Cook 與 Quincey 2015 年《Earth Surface Dynamics》論文）。</li>
+<li><strong>清冊的影像年份偏舊。</strong> RGI 的目標年份仍在 2000 年前後；ICIMOD 與 UNDP 三流域清冊依據的是 2015 年前後的影像（來源：RGI 第 7 版使用者指南；ICIMOD 與 UNDP 2020 年報告的方法說明）。清冊更新的速度可能趕不上冰湖的變化（撰寫者推論，未確認）。</li>
+<li><strong>危險度標準不一致。</strong> 各國、各研究採用的指標與門檻不同，同一個湖在不同名單上的等級可能不同（來源：Emmer 與 Vilímek 2013 年論文；GAPHAZ 2017 年技術指引）。</li>
+<li><strong>歷史事件紀錄有偏差。</strong> 事件紀錄有漏記與通報偏差，使趨勢判斷不確定（來源：Veh 等人 2022 年論文；Lützow 等人 2023 年論文）。</li>
+<li><strong>預警系統覆蓋不足。</strong> 興都庫什－喜馬拉雅只有少數冰湖設有儀器預警（來源：ICIMOD 2023 年評估報告）。其他地區的覆蓋率，以及設備在計畫結束後能否維持，撰寫者推論同樣不足，未確認。</li>
+<li><strong>跨境資料共享不足。</strong> 波曲等流域的湖在上游國、受災在下游國，即時水文資料交換有限（來源：ICIMOD 與 UNDP 2020 年報告；ICIMOD 2023 年評估報告）。</li>
+<li><strong>安地斯的研究相對不足。</strong> 依暴露度與脆弱度計算，安地斯的危險度不低，但受到的研究關注少於高山亞洲（來源：Taylor 等人 2023 年論文）。</li>
+<li><strong>高山連鎖災害。</strong> 高山連鎖災害包括冰川退縮後的邊坡失穩、凍土退化降低岩壁穩定度，以及岩崩或冰崩入湖造成湧浪（來源：IPCC 2019 年《海洋與冰凍圈特別報告》高山地區一章）。2021 年印度 Chamoli 災害是岩冰崩塌演變成洪流的例子（來源：Shugar 等人 2021 年《Science》Chamoli 災害論文）。這類災害缺少例行監測（撰寫者推論，未確認）。</li>
+<li><strong>第 2 節各產品自身的缺口。</strong> 48 個產品中有多項的更新情況撰寫者只能標「未確認」，這反映的是撰寫者無法查證，不一定代表該產品沒有更新（撰寫者說明）。</li>
+</ol>
+<h2>5. 普通讀者如何持續追蹤</h2>
+<p>本節的做法是撰寫者依第 2 節各平台的功能整理的建議；各平台與警報管道後面注明來源名稱，名稱與功能依撰寫者記憶，現況未確認者已標出。</p>
+<h3>5.1 用哪些平台與報告</h3>
+<ul>
+<li><strong>看全球趨勢</strong>：WGMS 的公報與年度參照冰川結果（來源：WGMS《全球冰川變化公報》）。</li>
+<li><strong>看歐洲與全球氣候背景</strong>：年度《歐洲氣候狀況》報告與年度《全球氣候狀況》報告（來源：Copernicus 氣候變遷服務《歐洲氣候狀況》；世界氣象組織《全球氣候狀況》）。</li>
+<li><strong>看喜馬拉雅</strong>：ICIMOD 的出版品與新聞稿（來源：ICIMOD 出版品資料庫）。</li>
+<li><strong>看單一國家</strong>：瑞士看 GLAMOS 年報，挪威看 NVE 年度報告，秘魯看 INAIGEM 公告，美國看 USGS 基準冰川資料頁（來源：GLAMOS《瑞士冰川》年報；NVE《挪威冰川學調查》；INAIGEM 公告；USGS 基準冰川計畫說明）。</li>
+<li><strong>自己看影像</strong>：Copernicus 瀏覽器與 NASA Worldview，兩者都可免登入瀏覽（來源：Copernicus 資料空間生態系瀏覽器使用說明；NASA Worldview 說明）。</li>
+<li><strong>查冰川輪廓與基本資料</strong>：GLIMS 資料瀏覽器或 GTN-G 瀏覽器（來源：GLIMS 資料庫說明文件；GTN-G 說明文件）。</li>
+</ul>
+<h3>5.2 看哪些指標</h3>
+<ul>
+<li><strong>年度物質平衡</strong>：單位是公尺水當量，負值代表該年淨流失；看連續多年的累計值，不要只看單一年（來源：WGMS《全球冰川變化公報》的指標說明）。</li>
+<li><strong>冰湖面積變化</strong>：同一季節、不同年份的面積比較。快速擴大、且湖已貼近陡峭冰舌或懸冰川，是清冊常用的警訊（來源：ICIMOD 與 UNDP 2020 年報告的篩選準則）。</li>
+<li><strong>壩體與周邊</strong>：冰磧壩是否有滲流、塌陷，上方是否有新裂隙或崩塌痕跡；這些要靠官方或研究單位的現場報告（來源：GAPHAZ 2017 年技術指引的易發性因子表）。</li>
+<li><strong>即時水位</strong>：有監測的地點看水位曲線是否接近歷年排洪前的高度，例如 Suicide Basin（來源：國家氣象局朱諾預報辦公室 Suicide Basin 監測頁說明）。</li>
+<li><strong>官方警報等級</strong>：最終以主管機關的警報與撤離指示為準（撰寫者建議）。</li>
+</ul>
+<h3>5.3 可照做的步驟</h3>
+<ol>
+<li><strong>列出關注清單。</strong> 從第 3 節選 3 到 5 個地點，記下湖名或冰川名、所在國家與點名它的機構（撰寫者建議）。</li>
+<li><strong>建立影像基準。</strong> 開啟 Copernicus 瀏覽器，搜尋該地名，選 Sentinel-2 真彩色影像，把雲量上限設在兩成以下，挑一張融雪季末的清楚影像，截圖並記下日期（操作來源：Copernicus 資料空間生態系瀏覽器使用說明）。</li>
+<li><strong>做年度對比。</strong> 每年同一月份重複步驟 2，用瀏覽器的比較功能看湖岸線是否外推、冰舌是否後退；用量測工具量出湖面積，記在試算表（操作來源：Copernicus 資料空間生態系瀏覽器使用說明）。</li>
+<li><strong>查年度數字。</strong> 每年秋冬查一次 WGMS 參照冰川結果與所關注國家的年報，把物質平衡記入同一張表（來源：WGMS《全球冰川變化公報》；GLAMOS《瑞士冰川》年報）。</li>
+<li><strong>查清冊是否更新。</strong> 每年查一次 ICIMOD、INAIGEM 等單位是否發布新版清冊或危險湖名單，核對關注地點的等級有無變動（來源：ICIMOD 出版品資料庫；INAIGEM 公告）。</li>
+<li><strong>訂閱警報。</strong> 依 5.5 節設定所在國或目的地國的官方警報（撰寫者建議）。</li>
+<li><strong>出行前複查。</strong> 前往冰川下游谷地前一週，查當地主管機關的最新公告與天氣預報（撰寫者建議）。</li>
+</ol>
+<h3>5.4 建議多久查一次</h3>
+<ul>
+<li><strong>整體趨勢與清冊</strong>：一年一次，在秋冬各機構公布年度結果後（撰寫者建議；公布時間來源：GLAMOS 年報與 WGMS 公報的發布慣例）。</li>
+<li><strong>冰湖影像對比</strong>：一年一到兩次，在融雪季末；關注的湖若已在危險名單上，融雪季可每月看一次（撰寫者建議）。</li>
+<li><strong>住在下游或融雪季前往當地</strong>：每週看一次官方公告，並全程開啟警報通知（撰寫者建議）。</li>
+<li><strong>各地風險較高的季節</strong>：尼泊爾約 6 至 10 月（來源：ICIMOD 2011 年報告的事件月份統計）；阿拉斯加朱諾的 Suicide Basin 約 7 至 8 月（來源：國家氣象局朱諾預報辦公室的 Suicide Basin 歷年紀錄）；秘魯安地斯的雨季約 12 月至次年 4 月（撰寫者推論，未確認）。</li>
+</ul>
+<h3>5.5 如何接收各國官方警報</h3>
+<ul>
+<li><strong>瑞士</strong>：安裝 Alertswiss 應用程式並選擇所在州；另可查聯邦自然災害入口的警報地圖（來源：瑞士聯邦民防局 Alertswiss 說明；瑞士聯邦自然災害入口說明）。</li>
+<li><strong>挪威</strong>：在 Varsom 入口訂閱洪水與土石流警報，可選地區與通知方式（來源：NVE 的 Varsom 預警服務說明）。</li>
+<li><strong>美國（阿拉斯加）</strong>：手機開啟無線緊急警報；關注朱諾預報辦公室的洪水警報與 Suicide Basin 監測頁（來源：國家氣象局朱諾預報辦公室公告；美國聯邦緊急事務管理署無線緊急警報說明）。USGS 即時水文入口的水位通知訂閱功能現況未確認。</li>
+<li><strong>加拿大</strong>：手機預設接收全國公共警報系統的通知；另查卑詩省河川預報中心的洪水公告（來源：加拿大全國公共警報系統說明；卑詩省河川預報中心公告）。</li>
+<li><strong>尼泊爾</strong>：水文氣象局的洪水預報公告與簡訊警報，訂閱方式未確認（來源：尼泊爾水文氣象局洪水預報公告）。</li>
+<li><strong>印度</strong>：國家災害管理局的警報應用程式（名稱可能是 Sachet，未確認）與各邦災害管理局公告（來源：印度國家災害管理局公告）。</li>
+<li><strong>巴基斯坦</strong>：氣象局的 GLOF 警示公告與國家災害管理局的通報（來源：巴基斯坦氣象局 GLOF 警示公告；巴基斯坦國家災害管理局通報）。</li>
+<li><strong>不丹</strong>：國家水文氣象中心的洪水預警公告；Punatsangchhu 河谷設有警報器（來源：不丹國家水文氣象中心 GLOF 預警系統說明）。</li>
+<li><strong>秘魯</strong>：國家民防局與國家緊急行動中心的通報；瓦拉斯市公布 Palcacocha 預警與疏散路線圖（來源：秘魯國家民防局通報；瓦拉斯市政府公告，後者的現況未確認）。</li>
+<li><strong>智利</strong>：國家防災應變局透過手機緊急警報系統發布（來源：智利國家防災應變局緊急警報系統說明）。</li>
+<li><strong>義大利與法國</strong>：兩國都有全國手機警報系統，分別是 IT-alert 與 FR-Alert（來源：義大利國民保護部門 IT-alert 說明；法國內政部 FR-Alert 說明）。山區封路與撤離由大區或省級單位公告（撰寫者推論，未確認）。</li>
+<li><strong>哈薩克與吉爾吉斯</strong>：兩國緊急情況部的土石流警報，發布管道未確認（來源：Kazselezashchita 年度公告；吉爾吉斯緊急情況部公告）。</li>
+<li><strong>冰島</strong>：氣象局的警報頁與民防部門的簡訊警報（來源：冰島氣象局警報說明；冰島民防與緊急管理部門說明）。</li>
+<li><strong>喬治亞</strong>：國家環境局的災害預警公告，發布管道未確認（來源：喬治亞國家環境局公告）。</li>
+<li><strong>通用做法</strong>：到任何國家的冰川下游地區，先確認手機已開啟「政府緊急警報」功能，再向住宿處或鄉鎮公所詢問當地的警報聲號與疏散路線（撰寫者建議）。</li>
+</ul>
+<h2>6. 主要結論與依據</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>結論</th>
+<th>依據的來源名稱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球冰川輪廓以 GLIMS 與 RGI 為基礎，變化觀測以 WGMS 為核心，三者都能免費線上取得</td>
+<td>GLIMS 資料庫說明文件；RGI 第 7 版使用者指南；WGMS《全球冰川變化公報》</td>
+</tr>
+<tr>
+<td>全球冰湖總蓄水量在 1990 至 2018 年間增加約五成</td>
+<td>Shugar 等人 2020 年《Nature Climate Change》論文</td>
+</tr>
+<tr>
+<td>全球約 1,500 萬人暴露於 GLOF 風險，高山亞洲最多，安地斯被低估</td>
+<td>Taylor 等人 2023 年《Nature Communications》論文</td>
+</tr>
+<tr>
+<td>喜馬拉雅三大流域有 47 個被列為潛在危險的冰湖</td>
+<td>ICIMOD 與 UNDP 2020 年報告</td>
+</tr>
+<tr>
+<td>東喜馬拉雅是高山亞洲未來 GLOF 風險最高的區段</td>
+<td>Zheng 等人 2021 年《Nature Climate Change》論文</td>
+</tr>
+<tr>
+<td>冰湖危險度沒有全球統一標準，各清單不能直接比較</td>
+<td>GAPHAZ 2017 年技術指引；Emmer 與 Vilímek 2013 年論文</td>
+</tr>
+<tr>
+<td>長期實地觀測集中於歐美，全球估算需靠衛星補足</td>
+<td>WGMS《全球冰川變化公報》；Hugonnet 等人 2021 年《Nature》論文</td>
+</tr>
+<tr>
+<td>小型湖與冰內水體是現有清冊的盲點</td>
+<td>ICIMOD 對 Thame 事件的事後分析；Vincent 等人 2012 年 Tête Rousse 論文</td>
+</tr>
+<tr>
+<td>興都庫什－喜馬拉雅只有少數冰湖設有儀器預警</td>
+<td>ICIMOD 2023 年評估報告</td>
+</tr>
+<tr>
+<td>普通讀者可用免登入的衛星影像瀏覽器自行追蹤湖面積</td>
+<td>Copernicus 資料空間生態系瀏覽器使用說明；NASA Worldview 說明</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>7. 標為「未確認」的項目彙整</h2>
+<p>本節是撰寫者對全文標記的彙整。</p>
+<ul>
+<li><strong>產品的更新方式或最近一次發布</strong>（見 2.17 總表）：GLIMS、WGMS、GTN-G、World Glacier Inventory、Shugar 等人資料集、GLOF 事件資料庫、Sentinel-2、Sentinel-1、氣候變遷服務冰川資料集、緊急管理服務、Landsat、ITS_LIVE、Worldview、ICIMOD 兩份清冊與區域資料庫系統、GAPHAZ 指引、中亞 GLOF 計畫、秘魯三項、瑞士冰川清冊與危險冰川清冊、NVE 兩項、USGS 基準冰川、Barry Arm、智利與阿根廷三項、亞洲各國產品中的多項（撰寫者彙整）。</li>
+<li><strong>文獻細節</strong>：Raymond 等人論文的出版載體；Teztor 論文的出版年份（撰寫者彙整）。</li>
+<li><strong>數字</strong>：RGI 第 7 版精確冰川數；World Glacier Inventory 冰川數；WGMS 參照冰川數；Shugar 等人資料集面積門檻；GLAMOS 與 NVE 觀測冰川數；瑞士危險冰川清冊收錄數；印度高風險冰湖數；不丹潛在危險冰湖數；秘魯冰川流失比例（撰寫者彙整）。</li>
+<li><strong>高風險清單內的細節</strong>：Thorthormi、Raphstreng 的工程年份；2025 年 Suicide Basin 洪水細節（撰寫者彙整）。</li>
+<li><strong>待查（整項未確認）</strong>：Petrov 湖；Bashkara 冰湖；Adygine 湖群；Galongco 與 Jialongco；布蘭卡山脈五湖；Summit 湖與 Tulsequah；Gerkhozhan 谷；Medvezhiy 冰川（撰寫者彙整）。</li>
+<li><strong>平台與入口</strong>：WGMS 手機應用程式；多個單位的線上地圖現況；印度警報應用程式名稱；尼泊爾、哈薩克、吉爾吉斯、喬治亞的警報管道；USGS 水位通知訂閱；瓦拉斯市公告現況；秘魯雨季月份（撰寫者彙整）。</li>
+</ul></body></html>

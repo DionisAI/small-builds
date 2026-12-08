@@ -1,0 +1,1 @@
+{"slug": "diff-approve-tool", "kind": "code_change", "problem": "完全依靠手机完成开发流程的人需要的不是代码编辑器，而是一个能运行代理、审阅它产生的改动并决定是否放行的口袋终端。", "checked": "2026-12-07"}

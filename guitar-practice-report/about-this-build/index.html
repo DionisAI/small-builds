@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob:; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-src 'self'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>guitar-practice-report</title><style>body{font:16px/1.6 -apple-system,'PingFang SC',sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;color:#1d2421;background:#fbfaf7}a{color:#2f6b57}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.note{background:#fff6dd;border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px}.dim{color:#6b7570}.btn{display:inline-block;background:#2f6b57;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none}pre{background:#f0efe9;padding:12px;border-radius:8px;overflow:auto}code{font:13px ui-monospace,Menlo,monospace}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 10px}li{margin:4px 0}.card{background:#fff;border:1px solid #e3e1d9;border-radius:10px;padding:12px 16px;margin:10px 0}</style></head><body><p><a href="../">← 打开产品</a> · <a href="../../">全部</a></p><h1>guitar-practice-report</h1><p class="note">这是一个自动化流程根据公开帖子里的需求做出来的产品，没有经过人工审查。它在你的浏览器里运行，没有自己的服务器，页面被设置为只从本站加载文件、只向本站发请求；但本站的各个产品共用同一个网址来源，所以不要在里面填写密码或其他敏感信息。没有附带开源许可证。</p><h2>有人提出的需求</h2><p>一位想重新练吉他的中级水平爱好者，长期卡在瓶颈期，想知道是否有真正能针对个人薄弱环节给出指导的练琴应用。</p><h2>做了什么</h2><p>撰写一份面向中级吉他学习者的调研报告，对比现有练琴应用在听音反馈、弱项诊断和个性化练习计划方面的能力，并给出按瓶颈类型选择的建议。</p><h2>验收条件</h2><ul><li>报告文件存在于本机，至少对比五款练琴应用</li><li>每款应用均说明是否提供实时演奏反馈和个性化弱项训练，并注明免费与付费范围</li><li>报告包含一节针对中级瓶颈的常见类型及对应推荐方案</li><li>报告正文不含任何链接地址，结论处给出明确的首选推荐</li></ul><p class="dim">2026-12-06 由另一个独立的自动检查逐条核对通过。</p><p><a class="btn" href="source.zip">下载全部文件（zip）</a> <a class="btn" href="https://github.com/DionisAI/small-builds/issues/new?title=%5Bguitar-practice-report%5D%20" target="_blank" rel="noopener">提意见 / 报告问题</a></p><p class="dim">意见会公开显示在 GitHub 上；下一版会参考它们。</p><h2>README.md</h2><h1>弦上診斷：吉他練習瓶頸診斷與練琴工具選擇器</h1>
+<p>這個目錄原本只有調研報告 <code class="notranslate">report.md</code>（中級吉他學習者練琴應用調研報告）。<code class="notranslate">site/</code> 是根據這份報告做成的繁體中文網頁工具，訪客在瀏覽器中直接使用，不需要帳號、安裝或網路。</p>
+<h2>產品功能</h2>
+<p>同一頁提供三個功能：</p>
+<ol>
+<li><strong>自我診斷</strong>：12 題，句子取自報告第 4 節各瓶頸的「症狀」。每題選「不像我／有點像／很像／完全就是我」（0–3 分），按七類瓶頸計算平均分數，找出主要與次要瓶頸，再顯示報告對該瓶頸的症狀、推薦與原因，以及適合的應用。
+<ul>
+<li>同分規則：先比該類單題最高分，再依報告第 4 節的順序（4.1 → 4.7）。頁面會註明同分的類別。</li>
+<li>全部答「不像我」時不判定瓶頸，改顯示報告的總體結論。</li>
+<li>比較頁會區分三種狀態：還沒答完；答完但沒有明顯瓶頸（不套用瓶頸權重，依報告順序，並說明原因）；有主要瓶頸。每種排序方式都有對應的說明文字。</li>
+</ul>
+</li>
+<li><strong>應用比較</strong>：報告比較的 7 款應用，可依「聽音回饋」「弱項診斷」「個人化練習計畫」三個面向、免費內容、年繳價格級距篩選；可依目前瓶頸、報告順序、各面向或價格排序；最多勾選三款並排比較。每筆資料都標明「依調研報告整理，可能已過時」，不放外部連結。</li>
+<li><strong>練習紀錄</strong>：記錄日期、時長（分鐘）、項目（七類瓶頸）與自評（1–5）。按週（週一起算）彙整總時數與各項目分布。主要瓶頸超過 7 天沒練、或某週總時數為 0 時，給出溫和的提示。不計算連續天數，沒有打卡機制。</li>
+</ol>
+<p>資料（診斷答案與練習紀錄）只存在瀏覽器的 localStorage，重新整理後仍在。「資料管理」可匯出 JSON、匯入（先驗證整份檔案，失敗時不動原資料）及清除（需再次確認）。表單與匯入共用同一個驗證函式（<code class="notranslate">checkLog</code>），日期必須存在且不晚於今天，時長必須是 1 到 1440 的整數分鐘，項目與自評規則也相同。「今天」一律以裝置當地日期計算。「不能晚於今天」只用在新輸入與匯入：讀取本機存檔時，日期晚於裝置日期的紀錄（例如跨時區旅行後）照常顯示、彙整、匯出，並提示核對裝置時間。每次寫入都會讀回確認，確實存好才顯示成功；寫入失敗時顯示錯誤，資料維持原狀。</p>
+<h2>與 report.md 的關係</h2>
+<p>所有事實都來自 <code class="notranslate">report.md</code>，沒有加入報告以外的資訊：</p>
+<ul>
+<li><strong>瓶頸類別</strong>：報告第 4.1–4.7 節的七類，即節奏與律動、換和弦與換把流暢度、指板與音階認知、即興與樂理應用、聽音與扒譜、速度與準確度、練習動力與計劃。</li>
+<li><strong>瓶頸與應用的對應</strong>：報告第 4 節各類的「推薦」與「原因」，以及第 5 節的替代選擇。推薦應用時，主要瓶頸的權重是次要瓶頸的兩倍；角色分數為推薦 3、搭配 2、輔助或替代 1。</li>
+<li><strong>應用資料</strong>：報告第 2 節總表（實時演奏反饋、弱項診斷與個性化練習、免費範圍、付費範圍與價格級距）及第 3 節逐款簡評（適合誰、優點、缺點）。
+<ul>
+<li>報告把「弱項診斷」與「個性化練習」寫在同一欄。產品依該欄原句拆成兩個面向，並在每個面向旁附上原句。</li>
+<li>報告沒有獨立的「平台」欄，產品的「平台與使用方式」只寫出報告提到的辨識方式與裝置。報告沒提到的，寫「報告未列出」。</li>
+<li>價格排序使用報告的年繳級距下限。Yousician 由「年繳折算每月約 10 至 15 美元」換算為每年 120 至 180 美元。</li>
+</ul>
+</li>
+<li><strong>未確認</strong>：報告標示「未確認」的資訊，在頁面上以醒目記號標出。</li>
+<li><strong>查核日期</strong>：報告的查核日期為 2026-12-06，資料可能已過時。</li>
+</ul>
+<h2>檔案</h2>
+<pre lang="text" class="notranslate"><code class="notranslate">README.md              本說明
+report.md              原始調研報告（未修改）
+site/index.html        產品頁面
+site/style.css         樣式
+site/data.js           由報告整理的資料（瓶頸、題目、應用）
+site/core.js           純運算模組：計分、推薦、篩選排序、週彙整、提示、輸入與匯入驗證
+site/app.js            頁面互動
+tests/core.test.mjs    自動化測試
+</code></pre>
+<p><code class="notranslate">site/</code> 不需要建置。<code class="notranslate">data.js</code> 與 <code class="notranslate">core.js</code> 以一般 script 載入，也可以在 node 中匯入。</p>
+<h2>執行</h2>
+<p>直接用瀏覽器打開 <code class="notranslate">site/index.html</code> 即可使用。也可以把整個 <code class="notranslate">site</code> 目錄放到任何靜態網站的子目錄，或在本機啟動一個只綁回環位址的靜態伺服器：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> site
+python3 -m http.server --bind localhost 8000</pre></div>
+<p>然後在瀏覽器開啟本機的 8000 埠。頁面不會發出任何網路請求。</p>
+<h2>測試</h2>
+<p>在本目錄執行：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">node --test</pre></div>
+<p>測試涵蓋以下項目：</p>
+<ul>
+<li>診斷計分與瓶頸判定（含同分處理與未作答完的情況）；</li>
+<li>瓶頸對應的建議與應用推薦；</li>
+<li>比較頁的篩選與排序；</li>
+<li>每週彙整與提示條件（7 天與 8 天的邊界、總時數為 0 的週）；</li>
+<li>練習紀錄的錯誤輸入（負數、空白、非數字、不合法日期、未來日期等）；</li>
+<li>比較頁每種排序的說明文字，以及全答「不像我」時的比較頁狀態；</li>
+<li>表單與匯入共用的驗證（同一組情境各跑一次，含未來日期 2099-01-01）；</li>
+<li>匯入驗證（匯入失敗時原資料不變）；</li>
+<li>時區或日期回撥（注入「今天」）時，存檔照常讀取、彙整、匯出，新增的紀錄確實寫入；</li>
+<li>模擬寫入失敗（空間已滿、默默不寫入、存檔損毀）時不顯示成功訊息；</li>
+<li>頁面只用相對路徑、不含網路請求。</li>
+</ul></body></html>

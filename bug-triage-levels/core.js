@@ -6,6 +6,29 @@ function judge(card, choice) {
   return choice === card.answer;
 }
 
+function cardAfterAssignment(cards, choices, assigned, advance) {
+  if (!advance) return assigned;
+  return cards.find(card => !choices[card.id])?.id ?? assigned;
+}
+
+function dropIndex(x, y, rectangles) {
+  return rectangles.findIndex(rect => x >= rect.left && x < rect.right && y >= rect.top && y < rect.bottom);
+}
+
+function edgeScroll(y, height, firstStop, lastStop, elapsedMs) {
+  if (y < 0 || y >= height || elapsedMs <= 0) return 0;
+  const band = Math.min(55, height / 3);
+  const maxStep = Math.min(elapsedMs, 40) * 0.5;
+  if (y < band && firstStop < y) {
+    return -Math.min(y - firstStop, Math.ceil(maxStep * (1 - y / band)));
+  }
+  const fromBottom = height - y;
+  if (fromBottom < band && lastStop > y) {
+    return Math.min(lastStop - y, Math.ceil(maxStep * (1 - fromBottom / band)));
+  }
+  return 0;
+}
+
 function settle(level, choices, seconds) {
   const misses = level.cards.filter(card => !judge(card, choices[card.id]));
   const total = level.cards.length;
@@ -58,4 +81,6 @@ function encode(progress) {
   return JSON.stringify(decode(JSON.stringify(progress)), null, 2);
 }
 
-if (typeof module === "object" && module.exports) module.exports = {judge, settle, fresh, record, decode, encode};
+if (typeof module === "object" && module.exports) {
+  module.exports = {judge, cardAfterAssignment, dropIndex, edgeScroll, settle, fresh, record, decode, encode};
+}

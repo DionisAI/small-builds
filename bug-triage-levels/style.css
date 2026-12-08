@@ -124,6 +124,7 @@ summary { padding: .7rem 0; font-weight: 700; }
 .guide p { padding-bottom: .7rem; }
 #ghost { position: fixed; top: 0; left: 0; z-index: 5; pointer-events: none; padding: .4rem .7rem; border-radius: .4rem; background: var(--gold); box-shadow: 0 2px 8px #183a3040; font: 700 .85rem monospace; }
 body.dragging { user-select: none; }
+body.dragging #play .topline { position: static; }
 .receipt { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 1rem 0 .7rem; border-radius: .65rem; overflow: hidden; background: var(--green); color: var(--paper); }
 .receipt div { padding: clamp(.6rem,2.5vw,1.5rem); border-right: 1px dashed #e2e5c761; }
 .receipt div:last-child { border: 0; }
@@ -139,6 +140,10 @@ dialog p { margin: .7rem 0; }
 .warning, .confirmation { padding: .75rem 1rem; border-left: 4px solid #a55331; background: #ffead2; margin: .7rem 0; }
 .message { color: #7a3b22; }
 @media (max-width: 43rem) {
+  :is(a[href$="about-this-build/"], a[href*="issues/new"]),
+  body :has(a[href$="about-this-build/"], a[href*="issues/new"]) {
+    position: static !important;
+  }
   .station-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero { grid-template-columns: 1fr; margin-top: 1rem; min-height: 0; }
   .hero-copy { position: relative; z-index: 1; }

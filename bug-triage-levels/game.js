@@ -112,7 +112,7 @@ function begin(level) {
     const chip = node("button", "chip", "");
     chip.dataset.card = card.id;
     chip.append(node("small", "", ""), node("strong", "", card.title));
-    chip.onfocus = () => choose(card.id);
+    chip.onfocus = () => { if (round?.current !== card.id) choose(card.id); };
     chip.onclick = () => { choose(card.id); revealTicket(); };
     el("rack").append(chip);
   });
@@ -169,15 +169,19 @@ function tick() {
   if (!seconds) finish(true);
 }
 
-function assign(id, choice) {
+function assign(id, choice, advance = true) {
   if (!round || !round.level.bins.includes(choice)) return;
   if (!secondsLeft()) { finish(true); return; }
   round.choices[id] = choice;
-  const pending = round.cards.find(card => !round.choices[card.id]);
-  round.current = pending?.id ?? id;
+  round.current = cardAfterAssignment(round.cards, round.choices, id, advance);
   paint();
-  el("live").textContent = `${id} → ${label(choice)}。${pending ? `接下來是 ${pending.id}。` : "票已分完，可以改判或結算。"}`;
-  if (pending) revealTicket();
+  let message = "票已分完，可以改判或結算。";
+  if (el("finish").disabled) {
+    message = advance ? `接下來是 ${round.current}。` : "再按數字鍵可改判，按 Tab 或方向鍵換票。";
+  }
+  el("live").textContent = `${id} → ${label(choice)}。${message}`;
+  if (!advance) el("rack").querySelector(`[data-card="${id}"]`).focus();
+  else if (el("finish").disabled) revealTicket();
 }
 
 function finish(expired = false) {
@@ -224,17 +228,54 @@ function finish(expired = false) {
 }
 
 function endDrag() {
-  if (drag?.target.hasPointerCapture(drag.pointer)) drag.target.releasePointerCapture(drag.pointer);
+  if (!drag) return;
+  const {frame, target, pointer, over} = drag;
   drag = null;
+  cancelAnimationFrame(frame);
+  if (target.hasPointerCapture(pointer)) target.releasePointerCapture(pointer);
+  over?.classList.remove("over");
   el("ghost").hidden = true;
   document.body.classList.remove("dragging");
-  document.querySelector(".bin.over")?.classList.remove("over");
+}
+
+function binUnderPointer(x, y) {
+  const bins = [...el("bins").children];
+  const index = dropIndex(x, y, bins.map(bin => bin.getBoundingClientRect()));
+  const bin = bins[index];
+  return bin?.contains(document.elementFromPoint(x, y)) ? bin : null;
+}
+
+function markDropTarget() {
+  const over = binUnderPointer(drag.x, drag.y);
+  if (over === drag.over) return;
+  drag.over?.classList.remove("over");
+  over?.classList.add("over");
+  drag.over = over;
+}
+
+function scrollDrag(now) {
+  if (!drag) return;
+  drag.frame = 0;
+  const bins = el("bins");
+  const first = bins.firstElementChild.getBoundingClientRect();
+  const last = bins.lastElementChild.getBoundingClientRect();
+  const elapsed = drag.lastTime === null ? 1000 / 60 : now - drag.lastTime;
+  const step = edgeScroll(drag.y, innerHeight, first.top + 1, last.bottom - 1, elapsed);
+  if (!step) return;
+  const before = window.scrollY;
+  window.scrollBy(0, step);
+  markDropTarget();
+  if (window.scrollY !== before) {
+    drag.lastTime = now;
+    drag.frame = requestAnimationFrame(scrollDrag);
+  }
 }
 
 document.addEventListener("pointerdown", event => {
   const target = event.target.closest("[data-card]");
-  if (!round || !target || !event.isPrimary || event.button !== 0) return;
-  drag = {target, id: target.dataset.card, pointer: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+  if (!round || drag || !target || !event.isPrimary || event.button !== 0) return;
+  drag = {target, id: target.dataset.card, pointer: event.pointerId, x: event.clientX, y: event.clientY,
+          moved: false, frame: 0, over: null, lastTime: null};
   target.setPointerCapture(event.pointerId);
 });
 document.addEventListener("pointermove", event => {
@@ -242,19 +283,23 @@ document.addEventListener("pointermove", event => {
   const {clientX: x, clientY: y} = event;
   if (!drag.moved && Math.hypot(x - drag.x, y - drag.y) < 7) return;
   drag.moved = true;
+  drag.x = x;
+  drag.y = y;
   el("ghost").hidden = false;
   el("ghost").textContent = drag.id;
-  el("ghost").style.transform = `translate(${x + 8}px, ${y - 28}px)`;
+  const ghostLeft = Math.min(x + 8, innerWidth - el("ghost").offsetWidth);
+  el("ghost").style.transform = `translate(${ghostLeft}px, ${y - 28}px)`;
   document.body.classList.add("dragging");
-  const over = document.elementFromPoint(x, y)?.closest("[data-bin]");
-  for (const bin of el("bins").children) bin.classList.toggle("over", bin === over);
-  if (y < 55) window.scrollBy(0, -14);
-  if (y > innerHeight - 55) window.scrollBy(0, 14);
+  markDropTarget();
+  if (!drag.frame) {
+    drag.lastTime = null;
+    drag.frame = requestAnimationFrame(scrollDrag);
+  }
 });
 document.addEventListener("pointerup", event => {
   if (!drag || drag.pointer !== event.pointerId) return;
   const {moved, id} = drag;
-  const bin = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-bin]");
+  const bin = moved ? binUnderPointer(event.clientX, event.clientY) : null;
   endDrag();
   if (moved) {
     suppressClick = true;
@@ -265,7 +310,12 @@ document.addEventListener("pointerup", event => {
 document.addEventListener("click", event => {
   if (suppressClick) { event.preventDefault(); event.stopPropagation(); }
 }, true);
-document.addEventListener("pointercancel", endDrag);
+function cancelPointer(event) {
+  if (drag?.pointer === event.pointerId && drag.target === event.target) endDrag();
+}
+document.addEventListener("lostpointercapture", cancelPointer);
+document.addEventListener("pointercancel", cancelPointer);
+window.addEventListener("blur", endDrag);
 document.addEventListener("keydown", event => {
   if (!round || el("leave-dialog").open || event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
   const index = round.cards.findIndex(card => card.id === round.current);
@@ -277,7 +327,8 @@ document.addEventListener("keydown", event => {
     el("rack").children[offset].focus();
   } else if ("12345".includes(event.key) && event.key.length === 1) {
     event.preventDefault();
-    assign(round.current, round.level.bins[Number(event.key) - 1]);
+    const id = event.target.closest("[data-card]")?.dataset.card ?? round.current;
+    assign(id, round.level.bins[Number(event.key) - 1], false);
   } else if (["Enter", " "].includes(event.key) && event.target.closest("[data-card]")) {
     event.preventDefault();
     el("bins").firstChild.focus();
@@ -296,8 +347,12 @@ el("stay").onclick = () => el("leave-dialog").close();
 el("quit").onclick = () => {
   clearInterval(round.timer); endDrag(); round = null; el("leave-dialog").close(); home(true);
 };
+function showStorageInfo() {
+  const hint = Object.keys(progress.best).length ? "" : "尚無成績，從第 01 關開始即可留下第一筆紀錄。";
+  el("storage-info").textContent = `${hint}已解鎖 ${progress.unlocked} 關。匯入有效存檔會取代目前進度。`;
+}
 el("manage").onclick = () => {
-  el("storage-info").textContent = `已解鎖 ${progress.unlocked} 關。匯入有效存檔會取代目前進度。`;
+  showStorageInfo();
   el("storage-message").textContent = el("warning").textContent;
   el("confirm-clear").hidden = true;
   el("storage").showModal();
@@ -321,7 +376,7 @@ el("file").onchange = async () => {
     progress = decode(await file.text());
     save(true);
     home();
-    el("storage-info").textContent = `已解鎖 ${progress.unlocked} 關。`;
+    showStorageInfo();
     el("storage-message").textContent = el("warning").textContent || "進度已匯入。";
   } catch (error) { el("storage-message").textContent = `匯入失敗：${error.message}`; }
   el("file").value = "";

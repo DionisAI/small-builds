@@ -1,1 +1,1 @@
-{"slug": "live-task-queue", "kind": "code_change", "problem": "用手机操作编程代理的开发者希望在手机上排队任务、实时查看构建日志,并在任务完成时收到提醒,而不必守在电脑前。", "checked": "2026-12-06"}
+{"slug": "live-task-queue", "kind": "code_change", "problem": "用手机操作编程代理的开发者希望在手机上排队任务、实时查看构建日志,并在任务完成时收到提醒,而不必守在电脑前。", "checked": "2026-12-06", "title": "live-task-queue", "description": "", "lang": "", "preview": null}

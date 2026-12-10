@@ -1,1 +1,1 @@
-{"slug": "agent-orchestrator", "kind": "code_change", "problem": "一位同时订阅两种编码代理的开发者，希望它们能在同一任务上分工协作，而不是再引入一个按量计费、成本高昂的中间代理。", "checked": "2026-12-05"}
+{"slug": "agent-orchestrator", "kind": "code_change", "problem": "一位同时订阅两种编码代理的开发者，希望它们能在同一任务上分工协作，而不是再引入一个按量计费、成本高昂的中间代理。", "checked": "2026-12-05", "title": "agent-orchestrator", "description": "", "lang": "", "preview": null}
